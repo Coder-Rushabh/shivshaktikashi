@@ -1,0 +1,102 @@
+{
+  "hero": {
+    "w": 1920,
+    "h": 1280,
+    "alt": "Priest raising a flaming lamp during the Ganga Aarti in Varanasi",
+    "title": "The Ganga Aarti, Varanasi",
+    "by": "Imonuprajapati",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=162317952"
+  },
+  "aarti": {
+    "w": 1280,
+    "h": 847,
+    "alt": "Priest offering incense smoke at the Ganga Aarti in Varanasi",
+    "title": "Ganga Aarti, Varanasi",
+    "by": "Dey.sandip",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=64428017"
+  },
+  "kashi": {
+    "w": 1024,
+    "h": 683,
+    "alt": "Boats below the sandstone palaces of the Varanasi ghats",
+    "title": "Varanasi, India",
+    "by": "Ninara",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/37583176@N00/47307274452"
+  },
+  "ghats": {
+    "w": 1024,
+    "h": 683,
+    "alt": "Rowing boat passing the Varanasi ghats at dawn",
+    "title": "Varanasi, India",
+    "by": "jafsegal",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/67525885@N00/23426215392"
+  },
+  "ayodhya": {
+    "w": 1920,
+    "h": 1167,
+    "alt": "Red and gold spire of Hanuman Garhi temple in Ayodhya",
+    "title": "Hanuman Garhi Temple, a major religious site in Ayodhya utter pradesh",
+    "by": "Prashant Kharote",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=110599365"
+  },
+  "prayagraj": {
+    "w": 1024,
+    "h": 674,
+    "alt": "Gulls over the water at Triveni Sangam, Prayagraj",
+    "title": "Triveni Sangam, Allahabad",
+    "by": "Partha Sarathi Sahana",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/22853208@N05/5111540139"
+  },
+  "himalaya": {
+    "w": 1920,
+    "h": 1280,
+    "alt": "Ashrams on the bank of the Ganga in Rishikesh",
+    "title": "File:Ashrams on the banks of Ganges, Rishikesh.jpg",
+    "by": "Fred Hsu from San Jose, United States",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=7311533"
+  },
+  "bodhgaya": {
+    "w": 1200,
+    "h": 1600,
+    "alt": "Pilgrims walking to the Mahabodhi Temple in Bodh Gaya",
+    "title": "Mahabodhi Temple - Bodh Gaya (1)",
+    "by": "Sumitsurai",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=153179864"
+  },
+  "naimisaranya": {
+    "w": 1280,
+    "h": 808,
+    "alt": "The circular Chakra Tirth pool in Naimisaranya",
+    "title": "Chalratirth Naimisharanya",
+    "by": "HemantSharivastava",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=194245228"
+  },
+  "sarnath": {
+    "w": 1280,
+    "h": 853,
+    "alt": "Dhamek Stupa and monastery ruins at Sarnath",
+    "title": "Monastery around Dhamek stupa, Sarnath",
+    "by": "R. M. Calamar from Brooklyn, New York, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=17033405"
+  }
+}

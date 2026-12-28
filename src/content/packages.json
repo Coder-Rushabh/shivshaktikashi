@@ -1,0 +1,631 @@
+[
+  {
+    "slug": "kashi-darshan-package",
+    "title": "Kashi Darshan Package",
+    "location": "Varanasi (Kashi), Uttar Pradesh",
+    "region": "kashi",
+    "duration": "2 Nights / 3 Days",
+    "nights": 2,
+    "days": 3,
+    "price": 8999,
+    "originalPrice": 12999,
+    "category": "spiritual",
+    "shortDescription": "Experience the divine city of Kashi with VIP darshan at Kashi Vishwanath, Ganga Aarti, and Sarnath pilgrimage.",
+    "description": "Kashi, the city of Lord Shiva, holds an energy unlike anywhere else on earth. This package immerses you in the eternal rhythms of the sacred city — from the mesmerizing Ganga Aarti at Dashashwamedh Ghat to the ancient lanes surrounding Kashi Vishwanath Temple. Witness sunrise on the ghats and feel a profound connection to the divine.",
+    "highlights": [
+      "VIP Darshan at Kashi Vishwanath Temple",
+      "Morning boat ride on sacred Ganga",
+      "Evening Ganga Aarti experience",
+      "Sarnath — where Buddha gave first sermon",
+      "Personal Pandit for rituals",
+      "Expert spiritual guide"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Kashi & Evening Ganga Aarti",
+        "description": "Arrive in Varanasi and check in to your hotel. Evening visit to Dashashwamedh Ghat for the spectacular Ganga Aarti ceremony.",
+        "activities": [
+          "Airport/Railway station pickup",
+          "Hotel check-in in Assi Ghat area",
+          "Rest and freshen up",
+          "Evening walk through Vishwanath Gali",
+          "Ganga Aarti at Dashashwamedh Ghat",
+          "Welcome dinner at hotel"
+        ],
+        "meals": "Dinner",
+        "accommodation": "Premium hotel near Assi Ghat"
+      },
+      {
+        "day": 2,
+        "title": "VIP Darshan & Sacred Ghats",
+        "description": "Early morning boat ride on the Ganga followed by VIP Darshan at Kashi Vishwanath Temple.",
+        "activities": [
+          "4:30 AM — Sunrise boat ride on Ganga",
+          "Witness morning rituals at 84 ghats",
+          "Manikarnika Ghat visit",
+          "VIP Darshan at Kashi Vishwanath Temple",
+          "Meeting with personal Pandit for puja",
+          "Lunch at famous Varanasi restaurant",
+          "Explore Kashi's ancient lanes",
+          "Evening at Assi Ghat for aarti"
+        ],
+        "meals": "Breakfast, Lunch, Dinner",
+        "accommodation": "Premium hotel near Assi Ghat"
+      },
+      {
+        "day": 3,
+        "title": "Sarnath & Departure",
+        "description": "Morning visit to the sacred town of Sarnath where Buddha gave his first sermon.",
+        "activities": [
+          "Morning visit to Sarnath",
+          "Dhamek Stupa and Mulagandha Kuti Vihara",
+          "Sarnath Archaeological Museum",
+          "Return to Varanasi",
+          "Optional: Local market shopping",
+          "Drop-off to railway/airport"
+        ],
+        "meals": "Breakfast"
+      }
+    ],
+    "inclusions": [
+      "2 nights accommodation (3-star or above)",
+      "Daily breakfast and selected meals",
+      "All transfers in AC vehicle",
+      "VIP Darshan tickets at Kashi Vishwanath",
+      "Morning boat ride on Ganga",
+      "Expert English-speaking guide",
+      "Personal Pandit for temple rituals",
+      "All entry tickets and fees"
+    ],
+    "exclusions": [
+      "Airfare / Train fare",
+      "Personal expenses & shopping",
+      "Camera fees inside temples",
+      "Travel insurance",
+      "Meals not mentioned in itinerary"
+    ],
+    "addOns": [
+      {
+        "id": "ao-1",
+        "name": "Private VIP Priest Service",
+        "price": 1500,
+        "description": "Dedicated priest for all rituals"
+      },
+      {
+        "id": "ao-2",
+        "name": "Luxury Hotel Upgrade",
+        "price": 3000,
+        "description": "Upgrade to 5-star hotel"
+      },
+      {
+        "id": "ao-3",
+        "name": "Special Ganga Puja Ceremony",
+        "price": 2000,
+        "description": "Private Ganga puja at the ghat"
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 214,
+    "limitedSlots": true
+  },
+  {
+    "slug": "ayodhya-ram-mandir-tour",
+    "title": "Ayodhya Ram Mandir Tour",
+    "location": "Ayodhya, Uttar Pradesh",
+    "region": "ayodhya",
+    "duration": "1 Night / 2 Days",
+    "nights": 1,
+    "days": 2,
+    "price": 5999,
+    "originalPrice": 8999,
+    "category": "pilgrimage",
+    "shortDescription": "Visit the sacred birthplace of Lord Ram and experience the grand Ram Mandir with VIP darshan and Sarayu Aarti.",
+    "description": "Ayodhya, the birthplace of Lord Ram, has been reborn as a spiritual powerhouse with the opening of the magnificent Ram Mandir. This pilgrimage takes you through the sacred lanes of the most divine city in Ramayana — from Ram Janmabhoomi to the holy Sarayu River where aarti creates a magical atmosphere each evening.",
+    "highlights": [
+      "VIP Darshan at Ram Mandir",
+      "Ram Janmabhoomi complex tour",
+      "Evening Sarayu River Aarti",
+      "Hanumangarhi Temple visit",
+      "Kanak Bhawan (Sita-Ram)",
+      "Ramayana tour with expert guide"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival & Ram Mandir Darshan",
+        "description": "Arrive in Ayodhya and proceed for darshan at the grand Ram Mandir followed by evening Sarayu Aarti.",
+        "activities": [
+          "Pickup from Lucknow or Ayodhya station",
+          "Hotel check-in",
+          "Hanumangarhi Temple visit",
+          "VIP Darshan at Ram Mandir",
+          "Ram Janmabhoomi complex tour",
+          "Evening Sarayu Aarti at Ram ki Paidi",
+          "Dinner at hotel"
+        ],
+        "meals": "Dinner",
+        "accommodation": "Premium hotel near Ram Mandir"
+      },
+      {
+        "day": 2,
+        "title": "Kanak Bhawan & Departure",
+        "description": "Morning prayers and visit to Kanak Bhawan and other sacred temples before departure.",
+        "activities": [
+          "Early morning prayers at Sarayu",
+          "Kanak Bhawan Temple",
+          "Nageshwarnath Temple",
+          "Local breakfast at famous dhaba",
+          "Shopping at Ram Parikrama Market",
+          "Drop-off to station/airport"
+        ],
+        "meals": "Breakfast"
+      }
+    ],
+    "inclusions": [
+      "1 night accommodation",
+      "Daily breakfast",
+      "All transfers in AC vehicle",
+      "VIP Darshan at Ram Mandir",
+      "Expert Ramayana guide",
+      "All entry tickets"
+    ],
+    "exclusions": [
+      "Airfare / Train fare",
+      "Personal expenses",
+      "Lunch and dinner (except mentioned)",
+      "Travel insurance"
+    ],
+    "addOns": [
+      {
+        "id": "ao-4",
+        "name": "Ramayana Scholar Guide",
+        "price": 1200,
+        "description": "Expert scholar with deep Ramayana knowledge"
+      },
+      {
+        "id": "ao-5",
+        "name": "Special Abhishek Puja",
+        "price": 1800,
+        "description": "Private pooja at Ram Mandir"
+      }
+    ],
+    "rating": 4.8,
+    "reviewCount": 156,
+    "limitedSlots": true
+  },
+  {
+    "slug": "prayagraj-sangam-special",
+    "title": "Prayagraj Sangam Special",
+    "location": "Prayagraj, Uttar Pradesh",
+    "region": "prayagraj",
+    "duration": "2 Nights / 3 Days",
+    "nights": 2,
+    "days": 3,
+    "price": 7499,
+    "originalPrice": 10999,
+    "category": "pilgrimage",
+    "shortDescription": "Dip in the holy Triveni Sangam where Ganga, Yamuna, and the invisible Saraswati meet. A transformational pilgrimage.",
+    "description": "Prayagraj is the city where three sacred rivers converge in the Triveni Sangam — Ganga, Yamuna, and the mythical invisible Saraswati. A dip here is said to wash away the sins of seven lifetimes. This package takes you through the city's most sacred spots including Akshayavat (the immortal tree), Anand Bhawan, and the ghats of the Sangam.",
+    "highlights": [
+      "Holy dip at Triveni Sangam",
+      "Boat ride to the confluence",
+      "Akshayavat — the immortal banyan",
+      "Allahabad Fort visit",
+      "Evening aarti at Yamuna Ghat",
+      "Anand Bhawan Museum"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival & First Sangam View",
+        "description": "Arrive in Prayagraj and take your first boat ride to witness the confluence of three sacred rivers.",
+        "activities": [
+          "Station/Airport pickup",
+          "Hotel check-in",
+          "Evening boat ride to Sangam point",
+          "Witness the confluence at sunset",
+          "Return to ghat for evening prayers",
+          "Dinner"
+        ],
+        "meals": "Dinner",
+        "accommodation": "Premium hotel near Civil Lines"
+      },
+      {
+        "day": 2,
+        "title": "Sacred Sangam Bath & Temples",
+        "description": "Early morning holy dip in the Sangam followed by visits to Akshayavat and major temples.",
+        "activities": [
+          "4:00 AM — Sangam Snan (holy bath)",
+          "Sunrise boat ride",
+          "Akshayavat visit",
+          "Saraswati Koop",
+          "Bade Hanuman Temple",
+          "Allahabad Fort",
+          "Evening at Ganga Ghat"
+        ],
+        "meals": "Breakfast, Dinner",
+        "accommodation": "Premium hotel near Civil Lines"
+      },
+      {
+        "day": 3,
+        "title": "Anand Bhawan & Departure",
+        "description": "Morning visit to Anand Bhawan museum and local exploration before departure.",
+        "activities": [
+          "Anand Bhawan Museum tour",
+          "Chandrashekhar Azad Park",
+          "Local bhojanalaya breakfast",
+          "Departure"
+        ],
+        "meals": "Breakfast"
+      }
+    ],
+    "inclusions": [
+      "2 nights accommodation",
+      "Breakfast and selected meals",
+      "AC vehicle transfers",
+      "Boat ride to Sangam",
+      "Expert pilgrimage guide",
+      "All entry fees"
+    ],
+    "exclusions": [
+      "Train / Air tickets",
+      "Personal expenses",
+      "Locker facility at ghat",
+      "Travel insurance"
+    ],
+    "addOns": [
+      {
+        "id": "ao-6",
+        "name": "Private Ritual at Sangam",
+        "price": 2500,
+        "description": "Personalized puja by learned pandit"
+      },
+      {
+        "id": "ao-7",
+        "name": "Kumbh Mela Experience",
+        "price": 3000,
+        "description": "During Kumbh — special access passes"
+      }
+    ],
+    "rating": 4.7,
+    "reviewCount": 98,
+    "limitedSlots": false
+  },
+  {
+    "slug": "himalaya-spiritual-retreat",
+    "title": "Himalaya Spiritual Retreat",
+    "location": "Rishikesh & Haridwar, Uttarakhand",
+    "region": "himalaya",
+    "duration": "5 Nights / 6 Days",
+    "nights": 5,
+    "days": 6,
+    "price": 22999,
+    "originalPrice": 29999,
+    "category": "meditation",
+    "shortDescription": "A transformative retreat in the Yoga capital of the world — Rishikesh and Haridwar — with Ganga Aarti, yoga, and Himalayan treks.",
+    "description": "The Himalayas have called seekers for millennia. This 6-day retreat takes you to Rishikesh, the yoga capital of the world, and Haridwar, one of the holiest cities in India. Experience the spectacular Har Ki Pauri Aarti, meditate in the foothills of the Himalayas, practice yoga with master teachers, and hike to sacred temples that overlook the divine Ganges.",
+    "highlights": [
+      "Har Ki Pauri — Haridwar's grand Ganga Aarti",
+      "Yoga and meditation in Rishikesh",
+      "Laxman Jhula and Ram Jhula walk",
+      "Neelkanth Mahadev Temple trek",
+      "Beatles Ashram",
+      "Parmarth Niketan evening aarti",
+      "Bharat Mata Mandir"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival at Haridwar",
+        "description": "Begin your Himalayan spiritual journey at Haridwar.",
+        "activities": [
+          "Delhi/Airport pickup",
+          "Drive to Haridwar (250 km)",
+          "Hotel check-in",
+          "Har Ki Pauri evening Ganga Aarti",
+          "Dinner"
+        ],
+        "meals": "Dinner",
+        "accommodation": "Premium hotel near Har Ki Pauri"
+      },
+      {
+        "day": 2,
+        "title": "Haridwar Temples & Drive to Rishikesh",
+        "description": "Morning temple visits in Haridwar followed by drive to Rishikesh.",
+        "activities": [
+          "Morning Ganga snan at Har Ki Pauri",
+          "Mansa Devi Temple (ropeway)",
+          "Chandi Devi Temple",
+          "Drive to Rishikesh (25 km)",
+          "Laxman Jhula walk",
+          "Parmarth Niketan aarti"
+        ],
+        "meals": "Breakfast, Dinner",
+        "accommodation": "Riverside ashram/hotel in Rishikesh"
+      },
+      {
+        "day": 3,
+        "title": "Yoga & Meditation Day",
+        "description": "Full immersion in yoga and meditation practices in the Yoga capital of the world.",
+        "activities": [
+          "6 AM — Sunrise yoga at riverside",
+          "Meditation session",
+          "Beatles Ashram visit",
+          "Ram Jhula",
+          "Afternoon yoga nidra session",
+          "Evening aarti at Rishikesh ghat"
+        ],
+        "meals": "Breakfast, Dinner",
+        "accommodation": "Riverside ashram/hotel in Rishikesh"
+      },
+      {
+        "day": 4,
+        "title": "Neelkanth Trek",
+        "description": "Trek to Neelkanth Mahadev Temple — the divine abode of Lord Shiva in the Himalayas.",
+        "activities": [
+          "Drive to Neelkanth base",
+          "2-hour trek to Neelkanth Mahadev",
+          "Temple darshan and meditation",
+          "Return trek",
+          "Evening rest"
+        ],
+        "meals": "Breakfast, Dinner",
+        "accommodation": "Riverside ashram/hotel in Rishikesh"
+      },
+      {
+        "day": 5,
+        "title": "Uttarkashi or Devprayag Visit",
+        "description": "Day trip to Devprayag — the confluence of Alaknanda and Bhagirathi forming the Ganga.",
+        "activities": [
+          "Drive to Devprayag (73 km)",
+          "Sangam at Devprayag",
+          "Raghunath Temple",
+          "Return to Rishikesh",
+          "Farewell yoga session"
+        ],
+        "meals": "Breakfast, Dinner",
+        "accommodation": "Riverside ashram/hotel in Rishikesh"
+      },
+      {
+        "day": 6,
+        "title": "Final Ganga Aarti & Departure",
+        "description": "Morning meditation and final Ganga Aarti before departure.",
+        "activities": [
+          "Sunrise meditation",
+          "Parmarth Niketan final aarti",
+          "Departure to Delhi"
+        ],
+        "meals": "Breakfast"
+      }
+    ],
+    "inclusions": [
+      "5 nights accommodation",
+      "All breakfasts and dinners",
+      "AC vehicle transfers",
+      "Yoga and meditation sessions",
+      "Expert guide and yoga teacher",
+      "All temple and ropeway tickets",
+      "Neelkanth trek guide"
+    ],
+    "exclusions": [
+      "Delhi flights",
+      "Lunch",
+      "Personal expenses",
+      "Travel insurance",
+      "Personal yoga mat"
+    ],
+    "addOns": [
+      {
+        "id": "ao-11",
+        "name": "Private Yoga Teacher",
+        "price": 4000,
+        "description": "Personal 1-on-1 yoga guidance"
+      },
+      {
+        "id": "ao-12",
+        "name": "Ayurvedic Spa Treatment",
+        "price": 3000,
+        "description": "Traditional Kerala-style massage"
+      },
+      {
+        "id": "ao-13",
+        "name": "Camping Extension",
+        "price": 5000,
+        "description": "Night camping by the Ganga"
+      }
+    ],
+    "rating": 5,
+    "reviewCount": 89,
+    "limitedSlots": true
+  },
+  {
+    "slug": "bodh-gaya-spiritual-path",
+    "title": "Bodh Gaya Spiritual Path",
+    "location": "Bodh Gaya, Bihar",
+    "region": "bodhgaya",
+    "duration": "3 Nights / 4 Days",
+    "nights": 3,
+    "days": 4,
+    "price": 11999,
+    "originalPrice": 15999,
+    "category": "spiritual",
+    "shortDescription": "Walk the path of enlightenment at Bodh Gaya where Gautama Buddha attained Nirvana under the sacred Bodhi Tree.",
+    "description": "Bodh Gaya is where Prince Siddhartha became the Buddha — seated under the Bodhi Tree, he attained enlightenment and became the 'Awakened One'. This is among the holiest sites in world religions. Our package combines deep spiritual immersion with visits to Tibetan, Japanese, Thai, and Chinese Buddhist monasteries in this international pilgrimage hub.",
+    "highlights": [
+      "Mahabodhi Temple — UNESCO World Heritage Site",
+      "Meditation under the Bodhi Tree",
+      "International Buddhist monasteries",
+      "Dungeshwari Cave where Buddha meditated",
+      "Sujata Kuti (site of Sujata's offering)",
+      "Pre-dawn meditation sessions"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival at the Place of Enlightenment",
+        "description": "Arrive in Bodh Gaya and take your first darshan at the Mahabodhi Temple at evening.",
+        "activities": [
+          "Gaya airport/station pickup",
+          "Hotel check-in",
+          "Evening visit to Mahabodhi Temple",
+          "Meditation under Bodhi Tree",
+          "Witness evening rituals",
+          "Dinner"
+        ],
+        "meals": "Dinner",
+        "accommodation": "Comfortable hotel near Mahabodhi Temple"
+      },
+      {
+        "day": 2,
+        "title": "Deep Monastery Trail",
+        "description": "Full-day exploration of international monasteries and early morning meditation.",
+        "activities": [
+          "4 AM morning meditation session",
+          "Mahabodhi Temple sunrise",
+          "Tibetan Monastery",
+          "Great Buddha Statue",
+          "Japanese Nippon Monastery",
+          "Chinese Monastery",
+          "Bhutanese Monastery",
+          "Evening at Mahabodhi"
+        ],
+        "meals": "Breakfast, Dinner",
+        "accommodation": "Comfortable hotel near Mahabodhi Temple"
+      },
+      {
+        "day": 3,
+        "title": "Dungeshwari & Sujata Kuti",
+        "description": "Drive to Dungeshwari cave where Buddha performed severe austerities before enlightenment.",
+        "activities": [
+          "Morning meditation",
+          "Dungeshwari Cave (12 km)",
+          "Sujata Kuti stupa",
+          "Bakraur Village",
+          "Return to Bodh Gaya",
+          "Evening meditation retreat"
+        ],
+        "meals": "Breakfast, Dinner",
+        "accommodation": "Comfortable hotel near Mahabodhi Temple"
+      },
+      {
+        "day": 4,
+        "title": "Rajgir & Departure",
+        "description": "Morning visit to Rajgir — another important Buddhist site — and departure.",
+        "activities": [
+          "Rajgir – birthplace of first Buddhist council",
+          "Gridhakuta Peak (Vulture's Peak)",
+          "Peace Stupa by ropeway",
+          "Return to Gaya",
+          "Departure"
+        ],
+        "meals": "Breakfast"
+      }
+    ],
+    "inclusions": [
+      "3 nights accommodation",
+      "Daily breakfast + selected meals",
+      "AC vehicle transfers",
+      "Expert Buddhist scholar guide",
+      "All monastery entry fees",
+      "Meditation session access"
+    ],
+    "exclusions": [
+      "Air/Train tickets",
+      "Personal expenses",
+      "Travel insurance",
+      "Rajgir ropeway ticket"
+    ],
+    "addOns": [
+      {
+        "id": "ao-9",
+        "name": "Private Meditation Retreat",
+        "price": 2000,
+        "description": "Private 2-hour guided meditation"
+      },
+      {
+        "id": "ao-10",
+        "name": "Rajgir Extension",
+        "price": 3500,
+        "description": "Extra day at Rajgir & Nalanda"
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 134,
+    "limitedSlots": false
+  },
+  {
+    "slug": "naimisaranya-pilgrimage",
+    "title": "Naimisaranya Pilgrimage",
+    "location": "Naimisaranya, Uttar Pradesh",
+    "region": "naimisaranya",
+    "duration": "1 Night / 2 Days",
+    "nights": 1,
+    "days": 2,
+    "price": 4999,
+    "category": "pilgrimage",
+    "shortDescription": "Visit the sacred forest of Naimisaranya where the Vedas were compiled and the divine discourses of Puranas took place.",
+    "description": "Naimisaranya, the 'forest of Nemi', is one of the holiest pilgrimage sites in Hinduism. It is here that Vedas were compiled, Puranas were recited, and countless sages performed tapasya. The divine Chakra Teerth is the center of this forest, where Lord Vishnu's Sudarshana Chakra spun and sanctified the earth.",
+    "highlights": [
+      "Chakra Teerth — divine circular lake",
+      "Vyas Gaddi where Vedas were compiled",
+      "Lalitha Devi Temple",
+      "Hanuman Garhi of Naimisaranya",
+      "84 Kos Parikrama (partial)",
+      "Forest walks with spiritual tales"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Journey to the Sacred Forest",
+        "description": "Travel to Naimisaranya and immerse in the serene spiritual atmosphere of this ancient forest.",
+        "activities": [
+          "Pickup from Lucknow",
+          "2-hour drive to Naimisaranya",
+          "Chakra Teerth visit and holy dip",
+          "Lalitha Devi Temple darshan",
+          "Evening prayers and campfire",
+          "Dinner in forest guesthouse"
+        ],
+        "meals": "Lunch, Dinner",
+        "accommodation": "Forest guesthouse / Ashram"
+      },
+      {
+        "day": 2,
+        "title": "Vyas Gaddi & Departure",
+        "description": "Morning meditations at sacred spots and visit to Vyas Gaddi.",
+        "activities": [
+          "Morning meditation at Chakra Teerth",
+          "Vyas Gaddi",
+          "Hanuman Garhi",
+          "Suta Gaddi",
+          "Return to Lucknow"
+        ],
+        "meals": "Breakfast"
+      }
+    ],
+    "inclusions": [
+      "1 night accommodation in forest guesthouse",
+      "Breakfast, Lunch, Dinner (Day 1)",
+      "AC vehicle transfer Lucknow–Naimisaranya–Lucknow",
+      "Expert knowledge guide",
+      "All entry fees"
+    ],
+    "exclusions": [
+      "Lucknow train/air tickets",
+      "Personal expenses",
+      "Camera fees"
+    ],
+    "addOns": [
+      {
+        "id": "ao-8",
+        "name": "Vedic Chanting Session",
+        "price": 800,
+        "description": "1-hour Vedic chanting by learned brahmin"
+      }
+    ],
+    "rating": 4.6,
+    "reviewCount": 67,
+    "limitedSlots": false
+  }
+]
