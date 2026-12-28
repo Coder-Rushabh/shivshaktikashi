@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, stats, destinations, slides, steps, stories, faqs, cityPages, posts } from './src/content/site.mjs';
+import { buildV2 } from './src/v2/pages.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
@@ -183,9 +184,11 @@ page('/photo-credits', {
 
 page('/404', { index: false, title: 'Page not found', description: 'This page does not exist.', body: `<section class="wrap intro" style="min-height:55vh"><h1>This page doesn’t exist</h1><p class="lead" style="margin-bottom:2rem">The link may be old or mistyped.</p><a class="btn" href="/packages">View tour packages</a></section>` });
 
+const v2 = buildV2({ out, packages, esc, inr, wa, icon, img, ticks });
+
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${written.map(p => `<url><loc>${site.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
-console.log(`Built ${written.length} pages into dist/`);
+console.log(`Built ${written.length} pages into dist/, plus ${v2} under /v2`);
 
 if (process.argv.includes('--serve')) {
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.xml': 'application/xml', '.txt': 'text/plain' };
