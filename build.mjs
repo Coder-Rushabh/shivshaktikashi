@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync, sta
 import { createServer } from 'node:http';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, stats, destinations, slides, steps, stories, faqs, products, cityPages, posts } from './src/content/site.mjs';
+import { site, stats, destinations, slides, steps, stories, faqs, cityPages, posts } from './src/content/site.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
@@ -23,10 +23,11 @@ const img = (key, { alt = photos[key].alt, eager = false } = {}) =>
 const icon = (name, cls = '') => readFileSync(join(root, `src/icons/${name}.svg`), 'utf8').trim().replace('<svg ', `<svg class="ic ${cls}" aria-hidden="true" `);
 const stars = p => `<span>${icon('star-fill', 'gold')}${p.rating}</span>`;
 const lasts = p => `<span>${icon('clock-bold')}${esc(p.duration)}</span>`;
-const arrows = (id, what) => `<div class="arrows"><button type="button" data-scroll="${id}" data-dir="-1" aria-label="Previous ${what}">${icon('arrow-left-bold')}</button><button type="button" data-scroll="${id}" data-dir="1" aria-label="Next ${what}">${icon('arrow-right-bold')}</button></div>`;
+const pausePlay = '<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="ps" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M5 2.5v11l8-5.5z"/></svg>';
+const arrows = (id, what, loop) => `<div class="arrows">${loop ? `<button class="hold" type="button" aria-label="Pause ${what}" data-what="${what}" hidden>${pausePlay}</button>` : ''}<button type="button" data-scroll="${id}" data-dir="-1" aria-label="Previous ${what}">${icon('arrow-left-bold')}</button><button type="button" data-scroll="${id}" data-dir="1" aria-label="Next ${what}">${icon('arrow-right-bold')}</button></div>`;
 const ticks = (a, mark = 'check-bold') => `<ul class="ticks">${a.map(x => `<li>${icon(mark)}${esc(x)}</li>`).join('')}</ul>`;
 
-const nav = [['/packages', 'Packages'], ['/#destinations', 'Destinations'], ['/store', 'Store'], ['/blog', 'Blog'], ['/about', 'About us']];
+const nav = [['/packages', 'Packages'], ['/#destinations', 'Destinations'], ['/blog', 'Blog'], ['/about', 'About us']];
 
 const written = [];
 function page(path, { title, description, body, image = 'hero', index = true }) {
@@ -66,11 +67,11 @@ ${body}
 <div class="foot">
 <div><a class="logo" href="/">${icon('flower-lotus-fill')}<span>ShivShakti<b>Kashi</b></span></a><p>Spiritual travel across India’s most sacred destinations, crafted with devotion in Kashi.</p><p>Founded by D Asha and Shivgovind Patel.</p></div>
 <div><h2>Journeys</h2><ul>${packages.map(p => `<li><a href="/packages/${p.slug}">${place(p.region).name}</a></li>`).join('')}</ul></div>
-<div><h2>Explore</h2><ul><li><a href="/varanasi-tour-package">Varanasi guide</a></li><li><a href="/ayodhya-tour-package">Ayodhya guide</a></li><li><a href="/blog">Blog</a></li><li><a href="/store">Store</a></li><li><a href="/about">About us</a></li></ul></div>
+<div><h2>Explore</h2><ul><li><a href="/varanasi-tour-package">Varanasi guide</a></li><li><a href="/ayodhya-tour-package">Ayodhya guide</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About us</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="tel:${site.tel}">${icon('phone-bold')}${site.phone}</a></li><li><a href="${hello}">${icon('whatsapp-logo-fill')}WhatsApp</a></li><li><a href="mailto:${site.email}">${icon('envelope-simple-bold')}Email us</a></li></ul><p class="addr">${icon('map-pin-bold')}<span>${site.address}</span></p></div>
 </div>
 <div class="legal"><span>© ${new Date().getFullYear()} ${site.name}</span><a class="link" href="/photo-credits">Photo credits</a><span>${site.email}</span></div>
-<div class="mark" aria-hidden="true">ShivShakti<b>Kashi</b></div>
+${readFileSync(join(root, 'src/wordmark.svg'), 'utf8').trim()}
 </div></footer>
 </body>
 </html>
@@ -100,13 +101,13 @@ page('/', {
   title: 'ShivShaktiKashi — Spiritual Travel & Divine Journeys Across India',
   description: 'Personalized spiritual journeys with VIP Darshan, Ganga Aarti, and expert local guides across Varanasi, Ayodhya, Prayagraj and the Himalaya.',
   body: `<section class="stage" id="hero" aria-roledescription="carousel" aria-label="Featured journeys"><div class="scene slides"><div class="deck">${slides.map((s, i) => `<div class="slide${i ? '' : ' on'}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}"${i ? ' inert' : ''}>${img(s.photo, { eager: !i })}<div class="wrap"><h${i ? 2 : 1}>${s.title}</h${i ? 2 : 1}><p>${s.text}</p><div class="btns"><a class="btn" href="${s.link}">${s.button}</a><a class="btn quiet" href="${i ? wa(`Namaste! I am interested in a ${s.name} journey.`) : hello}">${icon('whatsapp-logo-fill')}Book via WhatsApp</a></div></div></div>`).join('')}</div>
-<div class="wrap dial" hidden><div class="names">${slides.map((s, i) => `<button type="button"${i ? '' : ' aria-current="true"'}>${s.name}<i></i></button>`).join('')}</div><button class="round pause" type="button" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="ps" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M5 2.5v11l8-5.5z"/></svg></button><button class="round step" type="button" data-dir="-1" aria-label="Previous slide">${icon('arrow-left-bold')}</button><button class="round step" type="button" data-dir="1" aria-label="Next slide">${icon('arrow-right-bold')}</button></div></div>
+<div class="wrap dial" hidden><div class="names">${slides.map((s, i) => `<button type="button"${i ? '' : ' aria-current="true"'}>${s.name}<i></i></button>`).join('')}</div><button class="round pause" type="button" aria-label="Pause slideshow">${pausePlay}</button><button class="round step" type="button" data-dir="-1" aria-label="Previous slide">${icon('arrow-left-bold')}</button><button class="round step" type="button" data-dir="1" aria-label="Next slide">${icon('arrow-right-bold')}</button></div></div>
 <form class="finder" action="/packages"><label><span>${icon('map-pin-duotone')}Destination</span><select name="region"><option value="all">Anywhere</option>${destinations.map(d => `<option value="${d.region}">${d.name}</option>`).join('')}</select></label><label><span>${icon('calendar-blank-duotone')}Start date</span><input type="date" name="date"></label><label><span>${icon('users-three-duotone')}Travellers</span><input type="number" name="people" min="1" max="50" value="2"></label><button class="btn" type="submit">Find a yatra</button></form></section>
 <div class="wrap"><dl class="stats">${stats.map(([n, l], i) => `<div>${icon(['compass', 'map-pin', 'star', 'seal-check'][i] + '-duotone')}<dt>${l}</dt><dd>${n}</dd></div>`).join('')}</dl></div>
-<section class="section" id="destinations"><div class="wrap head"><h2>India’s most divine places</h2>${arrows('places', 'destinations')}</div><ul class="rail" id="places">${destinations.map(d => `<li><a class="place" href="/packages?region=${d.region}">${img(d.region)}<span class="hi" lang="hi">${d.hi}</span><span class="en">${d.name}<small>${d.line}</small></span></a></li>`).join('')}</ul></section>
+<section class="section" id="destinations"><div class="wrap head"><h2>India’s most divine places</h2>${arrows('places', 'destinations', true)}</div><ul class="rail" id="places" data-loop="38">${destinations.map(d => `<li><a class="place" href="/packages?region=${d.region}">${img(d.region)}<span class="hi" lang="hi">${d.hi}</span><span class="en">${d.name}<small>${d.line}</small></span></a></li>`).join('')}</ul></section>
 <section class="silk section"><div class="zari"></div><div class="wrap"><div class="head"><h2>Choose your yatra</h2><a class="link" href="/packages">View all packages</a></div><div class="plans">${packages.slice(0, 4).map((p, i) => `<article class="plan${i ? '' : ' top-pick'}"><div class="meta">${lasts(p)}${stars(p)}</div><h3>${esc(p.title)}</h3><div class="cost">${inr(p.price)}${p.originalPrice ? ` <s>${inr(p.originalPrice)}</s>` : ''}</div><div class="per">per person</div><ul>${p.highlights.slice(0, 4).map(h => `<li>${icon('check-bold')}${esc(h)}</li>`).join('')}</ul><a class="btn${i ? ' quiet' : ''}" href="/packages/${p.slug}" aria-label="View ${esc(p.title)}">View journey</a></article>`).join('')}</div></div><div class="zari"></div></section>
 <section class="wrap section how"><div class="tall">${img('ghats')}</div><div><h2>How to begin your journey</h2><ol class="steps">${steps.map(([t, d], i) => `<li>${icon(['chat-circle-dots', 'sliders-horizontal', 'ticket', 'hands-praying'][i] + '-duotone')}<h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>
-<section class="soft section"><div class="wrap head"><h2>What our yatris say</h2>${arrows('stories', 'stories')}</div><div class="rail" id="stories">${stories.map(([q, n, c, p]) => `<figure class="story"><div>${icon('quotes-fill')}</div><blockquote>${q}</blockquote><figcaption><b>${n}</b>, ${c}<br>${p}</figcaption></figure>`).join('')}</div></section>
+<section class="soft section"><div class="wrap head"><h2>What our yatris say</h2>${arrows('stories', 'stories', true)}</div><div class="rail" id="stories" data-loop="26">${stories.map(([q, n, c, p]) => `<figure class="story"><div>${icon('quotes-fill')}</div><blockquote>${q}</blockquote><figcaption><b>${n}</b>, ${c}<br>${p}</figcaption></figure>`).join('')}</div></section>
 <section class="wrap section split"><h2>Questions before you travel</h2><div class="acc">${faqs.map(([q, a]) => `<details><summary>${q}</summary><div class="in">${a}</div></details>`).join('')}</div></section>
 <section class="finale"><div class="wrap"><img class="buti" src="/assets/ornament/buti.webp" width="176" height="284" alt="" loading="lazy"><h2>Begin your divine transformation</h2><p class="lead">Limited slots are available for the festival season. Tell us your dates and we’ll reply with an itinerary and quote.</p><div class="btns"><a class="btn" href="${hello}">${icon('whatsapp-logo-fill')}Book via WhatsApp</a><a class="btn quiet" href="tel:${site.tel}">Call ${site.phone}</a></div></div><div class="strip" aria-hidden="true">${['ghats', 'bodhgaya', 'aarti', 'himalaya', 'ayodhya', 'sarnath'].map(k => img(k, { alt: '' })).join('')}</div></section>`,
 });
@@ -149,12 +150,6 @@ page('/about', {
 <section class="wrap section"><blockquote class="pull">“We believe that every soul traveling to Kashi or Ayodhya is a guest of the Divine. Our duty is to serve them with the same reverence.”</blockquote></section>
 <section class="soft section"><div class="wrap split"><h2>What we hold to</h2><div class="prose"><h3>${icon('hands-praying-duotone')}Service over commerce</h3><p class="muted">We view our work as seva (selfless service). Every itinerary is crafted with devotion and genuine care for the pilgrim’s experience.</p><h3 style="margin-top:2rem">${icon('seal-check-duotone')}Authenticity and trust</h3><p class="muted">From handpicked local guides to verified temple priests, we ensure authenticity in every ritual and destination.</p><h3 style="margin-top:2rem">${icon('boat-duotone')}Seamless journeys</h3><p class="muted">We handle transportation, VIP darshan passes, and accommodation, so you can focus on the divine.</p></div></div></section>
 ${band('Start your journey with us', 'Tell us where you want to go and when. We’ll plan the rest.')}`,
-});
-
-page('/store', {
-  title: 'Divine Sacred Store', description: 'Authentic, energized spiritual products from Kashi, delivered to your doorstep.',
-  body: `<section class="wrap intro"><h1>Divine sacred store</h1><p class="lead">Authentic spiritual products from Kashi, consecrated by our priests and delivered worldwide.</p></section>
-<section class="wrap" style="padding-bottom:var(--section)"><div class="goods">${products.map(([n, c, d], i) => `<article class="good"><span class="tile">${icon(['flower-lotus', 'drop', 'bowl-food', 'polygon'][i] + '-duotone')}</span><h2 style="font-size:1.375rem;line-height:1.25">${n}</h2><p class="muted">${d}</p><b>${inr(c)}</b><a class="btn quiet" href="${wa(`Namaste! I would like to order: ${n} (${inr(c)}).`)}" aria-label="Order ${esc(n)} on WhatsApp">Order</a></article>`).join('')}</div><p class="fine">Orders are placed and confirmed on WhatsApp.</p></section>`,
 });
 
 page('/blog', {

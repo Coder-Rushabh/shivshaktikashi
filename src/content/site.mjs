@@ -57,13 +57,6 @@ export const faqs = [
   ['How do I get started with booking?', 'Choose a package and send your details on WhatsApp, or message us directly on +91 92190 23673. We respond within 30 minutes with a personalized itinerary and quote.'],
 ];
 
-export const products = [
-  ['Authentic 108 Beads Rudraksha Mala', 1499, 'Panchmukhi Rudraksha Mala from the Himalayas, energized by priests in Kashi. Perfect for japa and meditation.'],
-  ['Pure Gangajal in Brass Kalash', 999, 'Pristine water sourced directly from Gangotri, securely sealed in a premium brass kalash for your daily pooja.'],
-  ['Kashi Vishwanath Divine Prasad Thali', 2100, 'Dry fruits, sacred bhasma, belpatra, and energized thread offered directly at Shri Kashi Vishwanath Temple.'],
-  ['Energized Sri Yantra (Gold Plated)', 3500, 'A sacred geometry instrument for wealth and prosperity, consecrated with Vedic mantras alongside the Ganga river.'],
-];
-
 export const cityPages = [
   { slug: 'varanasi-tour-package', region: 'kashi', title: 'Varanasi Tour Package', lead: 'VIP darshan, Ganga Aarti, and expert spiritual guides.', heading: 'Why visit Varanasi (Kashi)?',
     body: ['Varanasi, also known as Kashi or Banaras, is one of the world’s oldest living cities and the spiritual capital of India. Situated on the sacred banks of the Ganga, this city has been a center of learning, culture, and spirituality for over 3,000 years. Lord Shiva himself is said to reside here eternally.', 'Our Varanasi tour packages are crafted to give you an authentic spiritual experience, from the Ganga Aarti at Dashashwamedh Ghat to a pre-dawn boat ride on the sacred river. Our local experts handle everything so you can focus entirely on your spiritual journey.'],

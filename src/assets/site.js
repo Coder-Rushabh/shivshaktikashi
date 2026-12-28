@@ -2,6 +2,27 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const inr = n => '₹' + n.toLocaleString('en-IN');
 
+// Entrance animations. Only what starts below the fold is hidden, and only once this
+// script runs, so nothing depends on it to be readable.
+const replay = (el, name) => { el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
+const riseIn = els => els.forEach((el, i) => {
+  el.style.setProperty('--n', Math.min(i, 6));
+  el.classList.remove('wait');
+  replay(el, 'rise');
+});
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const seen = new IntersectionObserver(entries => {
+    const now = entries.filter(e => e.isIntersecting).map(e => e.target);
+    now.forEach(el => seen.unobserve(el));
+    riseIn(now);
+  }, { rootMargin: '0px 0px -7% 0px' });
+  $$('.head, .rail, .plan, .tall, .steps li, .how h2, .split > *, .finale .wrap > *, .strip, main .card, .band, .block, .pull, .credits li').forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight || el.parentElement.closest('.wait')) return;
+    el.classList.add('wait');
+    seen.observe(el);
+  });
+}
+
 // Mobile menu
 const menu = $('.menu'), nav = $('.nav');
 const setMenu = open => {
@@ -47,9 +68,67 @@ if (hero) {
   setPaused(matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
+// Endless rail: the cards are copied to either side, and the position jumps back by
+// exactly one set of cards, so the loop has no visible seam.
+function loopRail(rail, buttons, hold) {
+  const cards = [...rail.children], SPEED = +rail.dataset.loop; // pixels per second
+  const copy = () => cards.map(c => {
+    const d = c.cloneNode(true);
+    d.setAttribute('aria-hidden', 'true');
+    $$('a', d).forEach(a => { a.tabIndex = -1; });
+    return d;
+  });
+  rail.prepend(...copy());
+  rail.append(...copy());
+  rail.classList.add('loop');
+
+  let set, start, pos, seen, push = 0, last = 0, quietUntil = 0, touching = false, visible = false, frame = 0;
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wrap = x => start + (((x - start) % set) + set) % set;
+  const place = x => { pos = wrap(x); rail.scrollLeft = pos; seen = rail.scrollLeft; };
+  const measure = () => {
+    const before = set && (pos - start) / set;
+    set = cards[0].getBoundingClientRect().left - rail.firstElementChild.getBoundingClientRect().left;
+    start = parseFloat(getComputedStyle(rail).paddingLeft);
+    place(before === undefined ? set : start + before * set);
+  };
+  const tick = now => {
+    const dt = Math.min(now - last, 60) / 1000;
+    last = now;
+    if (Math.abs(rail.scrollLeft - seen) > 2) { // the visitor scrolled it by hand
+      pos = seen = rail.scrollLeft; push = 0; quietUntil = now + 1200;
+    }
+    if (!touching && now > quietUntil) {
+      const held = paused || rail.matches(':hover') || rail.contains(document.activeElement);
+      const step = push * Math.min(1, dt * 7);
+      push = Math.abs(push) < .5 ? 0 : push - step;
+      if (step || !held) place(pos + step + (held || push ? 0 : SPEED * dt));
+    }
+    frame = visible ? requestAnimationFrame(tick) : 0;
+  };
+  const setPaused = p => {
+    paused = p;
+    hold.classList.toggle('paused', p);
+    hold.setAttribute('aria-label', (p ? 'Play ' : 'Pause ') + hold.dataset.what);
+  };
+  hold.hidden = false;
+  hold.addEventListener('click', () => setPaused(!paused));
+  buttons.forEach(b => b.addEventListener('click', () => { quietUntil = 0; push += b.dataset.dir * set / cards.length; }));
+  rail.addEventListener('touchstart', () => { touching = true; push = 0; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(t => rail.addEventListener(t, () => { touching = false; quietUntil = performance.now() + 1200; }));
+  addEventListener('resize', measure);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  }).observe(rail);
+  setPaused(paused);
+  measure();
+}
+
 // Horizontal rails
 $$('.arrows').forEach(group => {
-  const buttons = $$('button', group), rail = document.getElementById(buttons[0].dataset.scroll);
+  const buttons = $$('[data-dir]', group), rail = document.getElementById(buttons[0].dataset.scroll);
+  if ('loop' in rail.dataset) return loopRail(rail, buttons, $('.hold', group));
   const update = () => {
     buttons[0].disabled = rail.scrollLeft < 8;
     buttons[1].disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
@@ -89,6 +168,7 @@ if (list) {
     rating: (a, b) => b.dataset.rating - a.dataset.rating,
     short: (a, b) => a.dataset.days - b.dataset.days,
   };
+  let started = false;
   const apply = () => {
     chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.region === region));
     let n = 0;
@@ -97,6 +177,8 @@ if (list) {
       if (!c.hidden) n++;
       list.append(c);
     });
+    if (started) riseIn(cards.filter(c => !c.hidden));
+    started = true;
     $('#count').textContent = n === 1 ? '1 package' : n + ' packages';
     $('#none').hidden = n > 0;
   };
@@ -124,7 +206,7 @@ if (book) {
   if (trip.has('date')) date.value = trip.get('date');
   if (trip.has('people')) people.value = trip.get('people');
   const total = () => { $('#total').textContent = inr(price * (+people.value || 1)); };
-  people.addEventListener('input', total);
+  people.addEventListener('input', () => { total(); replay($('#total'), 'bump'); });
   total();
   book.addEventListener('submit', e => {
     e.preventDefault();
