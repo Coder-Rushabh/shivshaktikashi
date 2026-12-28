@@ -222,6 +222,8 @@ input,select{font:inherit;color:inherit;width:100%;min-height:2.9rem;padding:.4r
 .book{background:var(--ivory);position:sticky;top:6rem;border:1px solid var(--line);border-radius:22px;padding:1.6rem}
 .book .cost{font-size:2.1rem;font-weight:600;letter-spacing:-.01em;line-height:1.1}
 .book .cost s{font-size:1.1rem;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:.4rem}
+.dates{color:var(--red);font-weight:600}
+.fixed{display:flex;align-items:center;gap:.75rem;margin-top:1.4rem;padding:.8rem 1rem;border-radius:14px;background:var(--soft);line-height:1.35}.fixed .ic{width:2rem;height:2rem;color:var(--red)}.fixed b{display:block;font-weight:600}
 .book .row{display:grid;grid-template-columns:1.5fr 1fr;gap:.75rem;margin:1.4rem 0}
 .book label span.t{display:block;margin-bottom:.3rem;color:var(--muted)}
 .book fieldset{border:0;padding:0;margin:0 0 1.25rem}.book legend{padding:0;color:var(--muted);margin-bottom:.3rem}

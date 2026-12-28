@@ -110,6 +110,172 @@
     "limitedSlots": true
   },
   {
+    "slug": "varanasi-temple-tour",
+    "title": "Varanasi Temple Tour",
+    "location": "Varanasi (Kashi), Uttar Pradesh",
+    "region": "kashi",
+    "photo": "ghats",
+    "duration": "1 Night / 2 Days",
+    "nights": 1,
+    "days": 2,
+    "price": null,
+    "category": "pilgrimage",
+    "shortDescription": "Kashi’s great temples in two days, with Ganga Aarti at Assi Ghat morning and evening and a boat ride past the ghats.",
+    "description": "A short, full visit to Kashi. Day one covers Kashi Vishwanath and the old temples around it, ending with the evening Ganga Aarti at Assi Ghat. Day two starts with the 5:00 AM aarti and a boat ride past all the ghats, then continues to Durga Kund, Sankat Mochan, and the New Vishwanath Temple at BHU.",
+    "highlights": [
+      "Kashi Vishwanath Temple and Corridor",
+      "Kaal Bhairav and Maha Mrityunjay temples",
+      "Annapurna and Vishalakshi Mata temples",
+      "Evening Ganga Aarti at Assi Ghat",
+      "5:00 AM Assi Ghat Aarti",
+      "Morning boat ride past all the ghats"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Kashi Temple Darshan",
+        "description": "Arrive in Varanasi, freshen up at the hotel, and visit the temples of old Kashi before the evening aarti.",
+        "activities": [
+          "11:00 AM: pickup from airport or railway station",
+          "Hotel check-in and fresh-up",
+          "Lunch",
+          "Kaal Bhairav Temple",
+          "Maha Mrityunjay Temple",
+          "Dhanvantari Koop",
+          "Kashi Vishwanath Temple",
+          "Kashi Vishwanath Corridor",
+          "Manikarnika Ghat",
+          "Adi Annapurna Temple",
+          "Annapurna Mata Temple",
+          "Vishalakshi Mata Temple",
+          "Dhundhi Ganesh",
+          "Sakshi Ganesh",
+          "Evening Ganga Aarti at Assi Ghat",
+          "Dinner"
+        ],
+        "meals": "Lunch, Dinner",
+        "accommodation": "Hotel in Varanasi"
+      },
+      {
+        "day": 2,
+        "title": "Varanasi Sightseeing",
+        "description": "Begin before sunrise on the river, then visit the temples of south Varanasi before your drop.",
+        "activities": [
+          "5:00 AM: morning aarti at Assi Ghat",
+          "Morning boat ride past all the ghats",
+          "Breakfast",
+          "Durga Kund Temple",
+          "Tulsi Manas Temple",
+          "Sankat Mochan Hanuman Temple",
+          "New Vishwanath Temple, BHU",
+          "Lunch",
+          "Evening drop at airport or railway station"
+        ],
+        "meals": "Breakfast, Lunch"
+      }
+    ],
+    "inclusions": [
+      "Airport or railway station pickup and drop",
+      "1 night hotel stay",
+      "Breakfast, two lunches, and one dinner",
+      "Morning boat ride on the Ganga"
+    ],
+    "exclusions": [],
+    "addOns": [],
+    "limitedSlots": false
+  },
+  {
+    "slug": "varanasi-sarnath-tour",
+    "title": "Varanasi and Sarnath Tour",
+    "location": "Varanasi (Kashi), Uttar Pradesh",
+    "region": "kashi",
+    "photo": "sarnath",
+    "duration": "2 Nights / 3 Days",
+    "nights": 2,
+    "days": 3,
+    "price": null,
+    "category": "pilgrimage",
+    "shortDescription": "Kashi’s temples and aartis, all of Sarnath, Swarved Mahamandir Dham, and a last morning in the old lanes of Banaras.",
+    "description": "Three days in and around Kashi. Visit Kashi Vishwanath and the old temples around it, see the evening and morning aarti at Assi Ghat, and take a boat past all the ghats. The second afternoon goes to Sarnath and Swarved Mahamandir Dham, with a Banarasi dinner at Baati Chokha. The last morning is for the lanes of Varanasi, their small temples, and shopping.",
+    "highlights": [
+      "Kashi Vishwanath Temple and Corridor",
+      "Evening and morning aarti at Assi Ghat",
+      "Boat ride past all the ghats",
+      "Sarnath, all places",
+      "Swarved Mahamandir Dham",
+      "Banarasi dinner at Baati Chokha"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Kashi Temple Darshan",
+        "description": "Arrive in Varanasi, freshen up at the hotel, and visit the temples of old Kashi before the evening aarti.",
+        "activities": [
+          "11:00 AM: pickup from airport or railway station",
+          "Hotel check-in and fresh-up",
+          "Lunch",
+          "Kaal Bhairav Temple",
+          "Maha Mrityunjay Temple",
+          "Dhanvantari Koop",
+          "Kashi Vishwanath Temple",
+          "Kashi Vishwanath Corridor",
+          "Manikarnika Ghat",
+          "Adi Annapurna Temple",
+          "Annapurna Mata Temple",
+          "Vishalakshi Mata Temple",
+          "Dhundhi Ganesh",
+          "Sakshi Ganesh",
+          "Evening Ganga Aarti at Assi Ghat",
+          "Dinner"
+        ],
+        "meals": "Lunch, Dinner",
+        "accommodation": "Hotel in Varanasi"
+      },
+      {
+        "day": 2,
+        "title": "Varanasi Sightseeing and Sarnath",
+        "description": "Begin before sunrise on the river, visit the temples of south Varanasi, then head out to Sarnath.",
+        "activities": [
+          "5:00 AM: morning aarti at Assi Ghat",
+          "Morning boat ride past all the ghats",
+          "Breakfast: Varanasi puri sabzi",
+          "Durga Kund Temple",
+          "Tulsi Manas Temple",
+          "Sankat Mochan Hanuman Temple",
+          "New Vishwanath Temple, BHU",
+          "Lunch",
+          "Sarnath, all places",
+          "Swarved Mahamandir Dham",
+          "Dinner at Baati Chokha restaurant (local Banarasi food)"
+        ],
+        "meals": "Breakfast, Lunch, Dinner",
+        "accommodation": "Hotel in Varanasi"
+      },
+      {
+        "day": 3,
+        "title": "Varanasi Ki Galiyan",
+        "description": "Walk the old lanes of Varanasi and their temples before your drop.",
+        "activities": [
+          "Chintamani Ganesh Temple",
+          "Gauri Kedareshwar Mahadev Temple",
+          "Tara Mata Temple",
+          "Shopping",
+          "Drop at airport or railway station"
+        ],
+        "meals": "Not included"
+      }
+    ],
+    "inclusions": [
+      "Airport or railway station pickup and drop",
+      "2 nights hotel stay",
+      "Meals as listed in the day plan",
+      "Morning boat ride on the Ganga"
+    ],
+    "exclusions": [],
+    "addOns": [],
+    "limitedSlots": false
+  },
+  {
     "slug": "ayodhya-ram-mandir-tour",
     "title": "Ayodhya Ram Mandir Tour",
     "location": "Ayodhya, Uttar Pradesh",
@@ -438,6 +604,183 @@
     "rating": 5,
     "reviewCount": 89,
     "limitedSlots": true
+  },
+  {
+    "slug": "himalaya-spiritual-journey-2027",
+    "title": "Himalaya Spiritual Journey 2027",
+    "location": "Kumaon, Uttarakhand",
+    "region": "himalaya",
+    "photo": "jageshwar",
+    "dates": "15 to 23 February 2027",
+    "duration": "8 Nights / 9 Days",
+    "nights": 8,
+    "days": 9,
+    "price": null,
+    "category": "meditation",
+    "shortDescription": "A group journey from Kashi to Haidakhan, Kainchi Dham, the Mahavatar Babaji Caves, and Kasar Devi, with full moon meditation.",
+    "description": "Travel, meditate, transform. This group journey leaves Kashi on 15 February 2027 for the sacred places of Kumaon: sadhana at Haidakhan Ashram, darshan at Neem Karoli Baba’s Kainchi Dham, a trek to the Mahavatar Babaji Caves, and a special full moon meditation at Kasar Devi. ShivShaktiKashi is not just travel, it is trust.",
+    "highlights": [
+      "Sadhana and aarti at Haidakhan Ashram",
+      "Darshan at Kainchi Dham",
+      "Trek to the Mahavatar Babaji Caves",
+      "Full moon meditation at Kasar Devi",
+      "Jageshwar and Baijnath temples",
+      "Dunagiri and Jhula Devi temples"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "15 Feb: Journey to Haidakhan",
+        "description": "The group sets out from Kashi in the afternoon and travels through the night.",
+        "activities": [
+          "4:00 PM sharp: start the journey to Haidakhan",
+          "Dinner on the way",
+          "Overnight journey"
+        ],
+        "meals": "Dinner",
+        "accommodation": "Overnight journey"
+      },
+      {
+        "day": 2,
+        "title": "16 Feb: Haidakhan Ashram",
+        "description": "Arrive at the ashram and settle into its rhythm.",
+        "activities": [
+          "Reach Haidakhan",
+          "Freshen up and breakfast",
+          "Sadhana and spiritual practice",
+          "Lunch and rest",
+          "Evening aarti",
+          "Dinner"
+        ],
+        "meals": "Breakfast, Lunch, Dinner",
+        "accommodation": "Haidakhan"
+      },
+      {
+        "day": 3,
+        "title": "17 Feb: Sadhana and Meditation",
+        "description": "A full day of practice at the ashram and by the river.",
+        "activities": [
+          "5:00 AM sharp: be ready",
+          "Tilak at the mandir",
+          "Morning aarti",
+          "Meditation at the river",
+          "Breakfast",
+          "Sadhana and spiritual practices",
+          "Lunch and rest",
+          "Dinner"
+        ],
+        "meals": "Breakfast, Lunch, Dinner",
+        "accommodation": "Haidakhan"
+      },
+      {
+        "day": 4,
+        "title": "18 Feb: Haidakhan to Kainchi Dham",
+        "description": "After morning aarti, travel to the ashram of Neem Karoli Baba.",
+        "activities": [
+          "5:00 AM sharp: be ready",
+          "Tilak at the mandir",
+          "Morning aarti",
+          "Breakfast",
+          "Start for Kainchi Dham",
+          "Pilot Baba Ashram",
+          "Reach Kainchi Dham and lunch",
+          "Darshan at Shri Neem Karoli Baba Ashram",
+          "Meditation",
+          "Dinner"
+        ],
+        "meals": "Breakfast, Lunch, Dinner",
+        "accommodation": "Kainchi Dham"
+      },
+      {
+        "day": 5,
+        "title": "19 Feb: Kainchi Dham to Dwarahat",
+        "description": "Cross the hills by way of Ranikhet.",
+        "activities": [
+          "5:00 AM sharp: be ready",
+          "Optional morning darshan",
+          "Breakfast",
+          "Start towards the Mahavatar Babaji Caves",
+          "Haidakhan Temple, Ranikhet",
+          "Jhula Devi Temple",
+          "Lunch on the way",
+          "Reach Dwarahat",
+          "Dinner"
+        ],
+        "meals": "Breakfast, Lunch, Dinner",
+        "accommodation": "Dwarahat"
+      },
+      {
+        "day": 6,
+        "title": "20 Feb: Mahavatar Babaji Caves",
+        "description": "Trek to the sacred caves and meditate there.",
+        "activities": [
+          "Breakfast",
+          "Start for the Mahavatar Babaji Caves",
+          "Trek to the caves",
+          "Meditation",
+          "Lunch",
+          "Return by way of Dunagiri Temple",
+          "Reach the hotel",
+          "Dinner"
+        ],
+        "meals": "Breakfast, Lunch, Dinner",
+        "accommodation": "Hotel, Dwarahat area"
+      },
+      {
+        "day": 7,
+        "title": "21 Feb: Full Moon Meditation at Kasar Devi",
+        "description": "The special full moon meditation day.",
+        "activities": [
+          "5:00 AM sharp: start for Kasar Devi Temple",
+          "Breakfast on the way",
+          "Baijnath",
+          "Bageshwar",
+          "Reach Kasar Devi Temple",
+          "Meditation",
+          "Lunch and rest",
+          "Special full moon meditation",
+          "Dinner"
+        ],
+        "meals": "Breakfast, Lunch, Dinner",
+        "accommodation": "Kasar Devi"
+      },
+      {
+        "day": 8,
+        "title": "22 Feb: Kasar Devi to Kashi",
+        "description": "Begin the return, with two last stops in the hills.",
+        "activities": [
+          "5:00 AM sharp: start for Kashi",
+          "Breakfast on the way",
+          "Jageshwar Temple",
+          "Dol Ashram",
+          "Lunch on the way",
+          "Dinner on the way",
+          "Overnight journey"
+        ],
+        "meals": "Breakfast, Lunch, Dinner",
+        "accommodation": "Overnight journey"
+      },
+      {
+        "day": 9,
+        "title": "23 Feb: Arrival at Kashi",
+        "description": "Reach Kashi in the morning.",
+        "activities": [
+          "Reach Kashi",
+          "Breakfast, if required",
+          "Drop at the railway station"
+        ],
+        "meals": "Breakfast, if required"
+      }
+    ],
+    "inclusions": [
+      "Group travel from Kashi and back",
+      "6 nights stay and 2 overnight journeys",
+      "Meals as listed in the day plan",
+      "Railway station drop in Kashi"
+    ],
+    "exclusions": [],
+    "addOns": [],
+    "limitedSlots": false
   },
   {
     "slug": "bodh-gaya-spiritual-path",

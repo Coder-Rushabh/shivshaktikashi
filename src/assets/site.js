@@ -163,7 +163,7 @@ if (list) {
   let region = chips.some(c => c.dataset.region === wanted) ? wanted : 'all';
   const order = {
     featured: (a, b) => a.dataset.i - b.dataset.i,
-    low: (a, b) => a.dataset.price - b.dataset.price,
+    low: (a, b) => (+a.dataset.price || Infinity) - (+b.dataset.price || Infinity) || 0,
     high: (a, b) => b.dataset.price - a.dataset.price,
     rating: (a, b) => b.dataset.rating - a.dataset.rating,
     short: (a, b) => a.dataset.days - b.dataset.days,
@@ -203,19 +203,21 @@ if (list) {
 const book = $('.book');
 if (book) {
   const { title, price, wa } = book.dataset, date = book.elements.date, people = book.elements.people;
-  if (trip.has('date')) date.value = trip.get('date');
+  if (date && trip.has('date')) date.value = trip.get('date');
   if (trip.has('people')) people.value = trip.get('people');
-  const total = () => { $('#total').textContent = inr(price * (+people.value || 1)); };
-  people.addEventListener('input', () => { total(); replay($('#total'), 'bump'); });
+  const total = () => { if (+price) $('#total').textContent = inr(price * (+people.value || 1)); };
+  people.addEventListener('input', () => { total(); if (+price) replay($('#total'), 'bump'); });
   total();
   book.addEventListener('submit', e => {
     e.preventDefault();
     const extras = $$('[name=extra]:checked', book).map(x => x.value);
     const text = [
       `Namaste! I would like to book the ${title}.`,
-      date.value && 'Start date: ' + new Date(date.value + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
+      book.dataset.dates && 'Dates: ' + book.dataset.dates,
+      date?.value && 'Start date: ' + new Date(date.value + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
       'Travellers: ' + people.value,
       extras.length && 'Add-ons: ' + extras.join(', '),
+      !+price && 'Please share the price.',
     ].filter(Boolean).join('\n');
     location.href = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
   });

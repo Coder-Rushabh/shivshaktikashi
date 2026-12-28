@@ -21,7 +21,8 @@ const place = r => destinations.find(d => d.region === r);
 const img = (key, { alt = photos[key].alt, eager = false } = {}) =>
   `<img src="/assets/images/${key}.webp" width="${photos[key].w}" height="${photos[key].h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 const icon = (name, cls = '') => readFileSync(join(root, `src/icons/${name}.svg`), 'utf8').trim().replace('<svg ', `<svg class="ic ${cls}" aria-hidden="true" `);
-const stars = p => `<span>${icon('star-fill', 'gold')}${p.rating}</span>`;
+const stars = p => !p.rating ? '' : `<span>${icon('star-fill', 'gold')}${p.rating}</span>`;
+const leaves = p => p.dates ? `<span class="dates">${icon('calendar-blank-duotone')}${p.dates}</span>` : '';
 const lasts = p => `<span>${icon('clock-bold')}${esc(p.duration)}</span>`;
 const pausePlay = '<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="ps" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M5 2.5v11l8-5.5z"/></svg>';
 const arrows = (id, what, loop) => `<div class="arrows">${loop ? `<button class="hold" type="button" aria-label="Pause ${what}" data-what="${what}" hidden>${pausePlay}</button>` : ''}<button type="button" data-scroll="${id}" data-dir="-1" aria-label="Previous ${what}">${icon('arrow-left-bold')}</button><button type="button" data-scroll="${id}" data-dir="1" aria-label="Next ${what}">${icon('arrow-right-bold')}</button></div>`;
@@ -66,7 +67,7 @@ ${body}
 <footer><div class="zari"></div><div class="wrap">
 <div class="foot">
 <div><a class="logo" href="/">${icon('flower-lotus-fill')}<span>ShivShakti<b>Kashi</b></span></a><p>Spiritual travel across India’s most sacred destinations, crafted with devotion in Kashi.</p><p>Founded by D Asha and Shivgovind Patel.</p></div>
-<div><h2>Journeys</h2><ul>${packages.map(p => `<li><a href="/packages/${p.slug}">${place(p.region).name}</a></li>`).join('')}</ul></div>
+<div><h2>Journeys</h2><ul>${packages.filter((p, i) => packages.findIndex(q => q.region === p.region) === i).map(p => `<li><a href="/packages/${p.slug}">${place(p.region).name}</a></li>`).join('')}</ul></div>
 <div><h2>Explore</h2><ul><li><a href="/varanasi-tour-package">Varanasi guide</a></li><li><a href="/ayodhya-tour-package">Ayodhya guide</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About us</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="tel:${site.tel}">${icon('phone-bold')}${site.phone}</a></li><li><a href="${hello}">${icon('whatsapp-logo-fill')}WhatsApp</a></li><li><a href="mailto:${site.email}">${icon('envelope-simple-bold')}Email us</a></li></ul><p class="addr">${icon('map-pin-bold')}<span>${site.address}</span></p></div>
 </div>
@@ -82,12 +83,12 @@ ${readFileSync(join(root, 'src/wordmark.svg'), 'utf8').trim()}
   if (index) written.push(path);
 }
 
-const card = (p, i = 0) => `<article class="card" data-i="${i}" data-region="${p.region}" data-style="${p.category}" data-price="${p.price}" data-rating="${p.rating}" data-days="${p.days}">
-<div class="pic">${img(p.region)}</div>
-<div class="meta">${lasts(p)}${stars(p)}${p.limitedSlots ? '<span>Limited slots</span>' : ''}</div>
+const card = (p, i = 0) => `<article class="card" data-i="${i}" data-region="${p.region}" data-style="${p.category}" data-price="${p.price || ''}" data-rating="${p.rating || 0}" data-days="${p.days}">
+<div class="pic">${img(p.photo || p.region)}</div>
+<div class="meta">${leaves(p)}${lasts(p)}${stars(p)}${p.limitedSlots ? '<span>Limited slots</span>' : ''}</div>
 <h3><a href="/packages/${p.slug}">${esc(p.title)}</a></h3>
 <p>${esc(p.shortDescription)}</p>
-<div class="price">From <b>${inr(p.price)}</b>${p.originalPrice ? `<s>${inr(p.originalPrice)}</s>` : ''}</div>
+<div class="price">${p.price ? `From <b>${inr(p.price)}</b>${p.originalPrice ? `<s>${inr(p.originalPrice)}</s>` : ''}` : '<b>Price on request</b>'}</div>
 </article>`;
 
 const band = (h, p, link = hello) => `<section class="wrap"><div class="band"><div><h2>${h}</h2><p>${p}</p></div><div class="btns"><a class="btn" href="${link}">${icon('whatsapp-logo-fill')}Book via WhatsApp</a><a class="btn quiet" href="tel:${site.tel}">Call ${site.phone}</a></div></div></section>`;
@@ -105,7 +106,7 @@ page('/', {
 <form class="finder" action="/packages"><label><span>${icon('map-pin-duotone')}Destination</span><select name="region"><option value="all">Anywhere</option>${destinations.map(d => `<option value="${d.region}">${d.name}</option>`).join('')}</select></label><label><span>${icon('calendar-blank-duotone')}Start date</span><input type="date" name="date"></label><label><span>${icon('users-three-duotone')}Travellers</span><input type="number" name="people" min="1" max="50" value="2"></label><button class="btn" type="submit">Find a yatra</button></form></section>
 <div class="wrap"><dl class="stats">${stats.map(([n, l], i) => `<div>${icon(['compass', 'map-pin', 'star', 'seal-check'][i] + '-duotone')}<dt>${l}</dt><dd>${n}</dd></div>`).join('')}</dl></div>
 <section class="section" id="destinations"><div class="wrap head"><h2>India’s most divine places</h2>${arrows('places', 'destinations', true)}</div><ul class="rail" id="places" data-loop="38">${destinations.map(d => `<li><a class="place" href="/packages?region=${d.region}">${img(d.region)}<span class="hi" lang="hi">${d.hi}</span><span class="en">${d.name}<small>${d.line}</small></span></a></li>`).join('')}</ul></section>
-<section class="silk section"><div class="zari"></div><div class="wrap"><div class="head"><h2>Choose your yatra</h2><a class="link" href="/packages">View all packages</a></div><div class="plans">${packages.slice(0, 4).map((p, i) => `<article class="plan${i ? '' : ' top-pick'}"><div class="meta">${lasts(p)}${stars(p)}</div><h3>${esc(p.title)}</h3><div class="cost">${inr(p.price)}${p.originalPrice ? ` <s>${inr(p.originalPrice)}</s>` : ''}</div><div class="per">per person</div><ul>${p.highlights.slice(0, 4).map(h => `<li>${icon('check-bold')}${esc(h)}</li>`).join('')}</ul><a class="btn${i ? ' quiet' : ''}" href="/packages/${p.slug}" aria-label="View ${esc(p.title)}">View journey</a></article>`).join('')}</div></div><div class="zari"></div></section>
+<section class="silk section"><div class="zari"></div><div class="wrap"><div class="head"><h2>Choose your yatra</h2><a class="link" href="/packages">View all packages</a></div><div class="plans">${packages.filter(p => p.price).slice(0, 4).map((p, i) => `<article class="plan${i ? '' : ' top-pick'}"><div class="meta">${lasts(p)}${stars(p)}</div><h3>${esc(p.title)}</h3><div class="cost">${inr(p.price)}${p.originalPrice ? ` <s>${inr(p.originalPrice)}</s>` : ''}</div><div class="per">per person</div><ul>${p.highlights.slice(0, 4).map(h => `<li>${icon('check-bold')}${esc(h)}</li>`).join('')}</ul><a class="btn${i ? ' quiet' : ''}" href="/packages/${p.slug}" aria-label="View ${esc(p.title)}">View journey</a></article>`).join('')}</div></div><div class="zari"></div></section>
 <section class="wrap section how"><div class="tall">${img('ghats')}</div><div><h2>How to begin your journey</h2><ol class="steps">${steps.map(([t, d], i) => `<li>${icon(['chat-circle-dots', 'sliders-horizontal', 'ticket', 'hands-praying'][i] + '-duotone')}<h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>
 <section class="soft section"><div class="wrap head"><h2>What our yatris say</h2>${arrows('stories', 'stories', true)}</div><div class="rail" id="stories" data-loop="26">${stories.map(([q, n, c, p]) => `<figure class="story"><div>${icon('quotes-fill')}</div><blockquote>${q}</blockquote><figcaption><b>${n}</b>, ${c}<br>${p}</figcaption></figure>`).join('')}</div></section>
 <section class="wrap section split"><h2>Questions before you travel</h2><div class="acc">${faqs.map(([q, a]) => `<details><summary>${q}</summary><div class="in">${a}</div></details>`).join('')}</div></section>
@@ -126,21 +127,21 @@ page('/packages', {
 });
 
 for (const p of packages) page(`/packages/${p.slug}`, {
-  title: `${p.title}: ${p.duration}`, description: p.shortDescription, image: p.region,
-  body: `<section class="wrap intro"><a class="crumb link" href="/packages">All packages</a><h1>${esc(p.title)}</h1><div class="meta"><span>${icon('map-pin-bold')}${esc(p.location)}</span>${lasts(p)}<span>${icon('star-fill', 'gold')}${p.rating} (${p.reviewCount} reviews)</span>${p.limitedSlots ? '<span>Limited slots</span>' : ''}</div></section>
-<div class="wrap detail" style="padding-bottom:var(--section)"><div>${img(p.region, { eager: true })}
+  title: `${p.title}: ${p.duration}`, description: p.shortDescription, image: p.photo || p.region,
+  body: `<section class="wrap intro"><a class="crumb link" href="/packages">All packages</a><h1>${esc(p.title)}</h1><div class="meta"><span>${icon('map-pin-bold')}${esc(p.location)}</span>${leaves(p)}${lasts(p)}${p.rating ? `<span>${icon('star-fill', 'gold')}${p.rating} (${p.reviewCount} reviews)</span>` : ''}${p.limitedSlots ? '<span>Limited slots</span>' : ''}</div></section>
+<div class="wrap detail" style="padding-bottom:var(--section)"><div>${img(p.photo || p.region, { eager: true })}
 <section class="block"><h2>About this journey</h2><p>${esc(p.description)}</p></section>
 <section class="block"><h2>Highlights</h2>${ticks(p.highlights)}</section>
 <section class="block"><h2>Day by day</h2><div class="acc">${p.itinerary.map((d, i) => `<details${i ? '' : ' open'}><summary><span><span class="day">Day ${d.day}</span>${esc(d.title)}</span></summary><div class="in"><p>${esc(d.description)}</p><ul>${d.activities.map(a => `<li>${esc(a)}</li>`).join('')}</ul><p class="stay"><span>${icon('fork-knife-duotone')}Meals: ${esc(d.meals)}</span>${d.accommodation ? `<span>${icon('bed-duotone')}Stay: ${esc(d.accommodation)}</span>` : ''}</p></div></details>`).join('')}</div></section>
-<section class="block"><h2>What’s covered</h2><div class="two"><div><h3>Included</h3>${ticks(p.inclusions)}</div><div><h3>Not included</h3><div class="muted">${ticks(p.exclusions, 'x-bold')}</div></div></div></section>
+<section class="block"><h2>What’s covered</h2>${p.exclusions.length ? `<div class="two"><div><h3>Included</h3>${ticks(p.inclusions)}</div><div><h3>Not included</h3><div class="muted">${ticks(p.exclusions, 'x-bold')}</div></div></div>` : ticks(p.inclusions)}</section>
 </div>
-<form class="book" id="book" data-title="${esc(p.title)}" data-price="${p.price}" data-wa="${site.whatsapp}">
-<h2 class="sr">Book this journey</h2><div class="cost">${inr(p.price)}${p.originalPrice ? `<s>${inr(p.originalPrice)}</s>` : ''}</div><div class="muted">per person</div>
-<div class="row"><label><span class="t">Start date</span><input type="date" name="date"></label><label><span class="t">Travellers</span><input type="number" name="people" min="1" max="50" value="2" required></label></div>
+<form class="book" id="book" data-title="${esc(p.title)}" data-price="${p.price || ''}" data-wa="${site.whatsapp}"${p.dates ? ` data-dates="${p.dates}"` : ''}>
+<h2 class="sr">Book this journey</h2>${p.price ? `<div class="cost">${inr(p.price)}${p.originalPrice ? `<s>${inr(p.originalPrice)}</s>` : ''}</div><div class="muted">per person</div>` : `<div class="cost">Price on request</div><div class="muted">${p.dates ? 'Message us and we’ll reply with a quote.' : 'Send your dates and we’ll reply with a quote.'}</div>`}
+${p.dates ? `<div class="fixed">${icon('calendar-blank-duotone')}<span>Fixed group dates<b>${p.dates}</b></span></div>` : ''}<div class="row"${p.dates ? ' style="grid-template-columns:1fr"' : ''}>${p.dates ? '' : '<label><span class="t">Start date</span><input type="date" name="date"></label>'}<label><span class="t">Travellers</span><input type="number" name="people" min="1" max="50" value="2" required></label></div>
 ${p.addOns.length ? `<fieldset><legend>Add-ons</legend>${p.addOns.map(a => `<label class="opt"><input type="checkbox" name="extra" value="${esc(a.name)}"><span>${esc(a.name)}<small>${esc(a.description)}</small></span><span>${inr(a.price)}</span></label>`).join('')}</fieldset>` : ''}
-<div class="sum"><span>Estimated total</span><span id="total">${inr(p.price * 2)}</span></div><div class="fine" style="margin:0">Before add-ons. We confirm the final quote on WhatsApp.</div>
+${p.price ? `<div class="sum"><span>Estimated total</span><span id="total">${inr(p.price * 2)}</span></div><div class="fine" style="margin:0">Before add-ons. We confirm the final quote on WhatsApp.</div>` : ''}
 <button class="btn" type="submit">${icon('whatsapp-logo-fill')}Book via WhatsApp</button><p class="fine">Free cancellation up to 7 days before departure.</p></form></div>
-<div class="bar"><span><b>${inr(p.price)}</b> <span class="muted">per person</span></span><a class="btn" href="#book">Choose dates</a></div>`,
+<div class="bar"><span>${p.price ? `<b>${inr(p.price)}</b> <span class="muted">per person</span>` : '<b>Price on request</b>'}</span><a class="btn" href="#book">${p.dates ? 'Book a place' : 'Choose dates'}</a></div>`,
 });
 
 page('/about', {
