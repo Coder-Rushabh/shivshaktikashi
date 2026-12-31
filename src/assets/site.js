@@ -16,7 +16,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     now.forEach(el => seen.unobserve(el));
     riseIn(now);
   }, { rootMargin: '0px 0px -7% 0px' });
-  $$('.head, .rail, .plan, .tall, .steps li, .how h2, .split > *, .finale .wrap > *, .strip, main .card, .band, .block, .pull, .credits li').forEach(el => {
+  $$('.head, .rail, .plan, .tall, .steps li, .how h2, .split > *, .finale .wrap > *, .strip, main .card, .band, .block, .pull, .credits li, .welcome .wrap > *, .budgets > *, .spotlight h2, .frame, .intro-row > *, .chart, .trail li, .columns img, .row-pics img, .mosaic img, .parade, .ask details').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight || el.parentElement.closest('.wait')) return;
     el.classList.add('wait');
     seen.observe(el);
@@ -125,6 +125,54 @@ function loopRail(rail, buttons, hold) {
   measure();
 }
 
+// Trail map: pointing at a stop in the list lights up its pin, and the other way round
+$$('.trail [data-stop]').forEach(el => {
+  const pair = $$(`.trail [data-stop="${el.dataset.stop}"]`), light = on => () => pair.forEach(x => x.classList.toggle('hot', on));
+  ['mouseenter', 'focus'].forEach(e => el.addEventListener(e, light(true)));
+  ['mouseleave', 'blur'].forEach(e => el.addEventListener(e, light(false)));
+});
+
+// Destination fan: one card faces the visitor, two turn away on each side
+const fan = $('#fan');
+if (fan) {
+  const cards = $$('li', fan), status = $('[role=status]', fan), half = cards.length / 2;
+  const shift = [0, 88, 143, 143], turn = [0, 30, 53, 53], scale = [1, .78, .63, .5];
+  let at = 0, from = null;
+  const put = (c, d) => {
+    const n = Math.min(Math.abs(d), 3), side = Math.sign(d);
+    c.pos = d;
+    Object.entries({ x: side * shift[n] + '%', turn: -side * turn[n] + 'deg', s: scale[n], o: n > 2 ? 0 : 1, z: 4 - n }).forEach(([k, v]) => c.style.setProperty('--' + k, v));
+    c.style.pointerEvents = n > 2 ? 'none' : '';
+  };
+  const show = (next, say = true) => {
+    at = (next + cards.length) % cards.length;
+    cards.forEach((c, i) => {
+      let d = (i - at + cards.length) % cards.length;
+      if (d > half) d -= cards.length;
+      if (Math.abs(d) > 2 && c.pos < 0) d = -Math.abs(d); // leaves on the side it was on
+      else if (Math.abs(c.pos) > 2 && c.pos * d < 0) { // hidden card coming back on the other side
+        c.style.transition = 'none'; put(c, -c.pos); void c.offsetWidth; c.style.transition = '';
+      }
+      put(c, d);
+      c.classList.toggle('on', !d);
+      $('a', c).tabIndex = d ? -1 : 0;
+      if (d) c.setAttribute('aria-hidden', 'true'); else c.removeAttribute('aria-hidden');
+    });
+    if (say) status.textContent = $('h3', cards[at]).textContent;
+  };
+  fan.classList.add('ready');
+  show(0, false);
+  $$('button', fan).forEach(b => { b.hidden = false; b.addEventListener('click', () => show(at + +b.dataset.dir)); });
+  cards.forEach((c, i) => c.addEventListener('click', e => { if (i !== at) { e.preventDefault(); show(i); } }));
+  fan.addEventListener('touchstart', e => { from = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  fan.addEventListener('touchend', e => {
+    if (!from) return;
+    const dx = e.changedTouches[0].clientX - from.clientX, dy = e.changedTouches[0].clientY - from.clientY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
+    from = null;
+  });
+}
+
 // Horizontal rails
 $$('.arrows').forEach(group => {
   const buttons = $$('[data-dir]', group), rail = document.getElementById(buttons[0].dataset.scroll);
@@ -157,10 +205,17 @@ if (+query.get('people') >= 1 && +query.get('people') <= 50) trip.set('people', 
 const list = $('#packages');
 if (list) {
   const cards = $$('.card', list), chips = $$('.chips button');
-  const style = $('#style'), sort = $('#sort');
+  const style = $('#style'), sort = $('#sort'), budget = $('#budget');
   const wanted = query.get('region');
   if (trip.size) $$('h3 a', list).forEach(a => { a.search = trip; });
   let region = chips.some(c => c.dataset.region === wanted) ? wanted : 'all';
+  if ([...budget.options].some(o => o.value === query.get('max'))) budget.value = query.get('max');
+  const remember = () => {
+    const q = new URLSearchParams(trip);
+    if (region !== 'all') q.set('region', region);
+    if (budget.value) q.set('max', budget.value);
+    history.replaceState(null, '', location.pathname + (q.size ? '?' + q : ''));
+  };
   const order = {
     featured: (a, b) => a.dataset.i - b.dataset.i,
     low: (a, b) => (+a.dataset.price || Infinity) - (+b.dataset.price || Infinity) || 0,
@@ -173,7 +228,7 @@ if (list) {
     chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.region === region));
     let n = 0;
     cards.sort(order[sort.value]).forEach(c => {
-      c.hidden = !((region === 'all' || c.dataset.region === region) && (style.value === 'all' || c.dataset.style === style.value));
+      c.hidden = !((region === 'all' || c.dataset.region === region) && (style.value === 'all' || c.dataset.style === style.value) && (!budget.value || (+c.dataset.price && +c.dataset.price <= +budget.value)));
       if (!c.hidden) n++;
       list.append(c);
     });
@@ -184,16 +239,15 @@ if (list) {
   };
   chips.forEach(c => c.addEventListener('click', () => {
     region = c.dataset.region;
-    const q = new URLSearchParams(trip);
-    if (region !== 'all') q.set('region', region);
-    history.replaceState(null, '', location.pathname + (q.size ? '?' + q : ''));
+    remember();
     apply();
   }));
   style.addEventListener('change', apply);
+  budget.addEventListener('change', () => { remember(); apply(); });
   sort.addEventListener('change', apply);
   $('#reset').addEventListener('click', () => {
-    region = 'all'; style.value = 'all';
-    history.replaceState(null, '', location.pathname + (trip.size ? '?' + trip : ''));
+    region = 'all'; style.value = 'all'; budget.value = '';
+    remember();
     apply();
   });
   apply();
@@ -202,17 +256,21 @@ if (list) {
 // Booking form: builds a WhatsApp message
 const book = $('.book');
 if (book) {
-  const { title, price, wa } = book.dataset, date = book.elements.date, people = book.elements.people;
+  const { title, wa } = book.dataset, date = book.elements.date, people = book.elements.people;
   if (date && trip.has('date')) date.value = trip.get('date');
   if (trip.has('people')) people.value = trip.get('people');
-  const total = () => { if (+price) $('#total').textContent = inr(price * (+people.value || 1)); };
+  const option = () => $('[name=option]:checked', book);
+  let price = book.dataset.price;
+  const total = () => { price = option()?.dataset.price || price; if (+price) $('#total').textContent = inr(price * (+people.value || 1)); };
   people.addEventListener('input', () => { total(); if (+price) replay($('#total'), 'bump'); });
+  $$('[name=option]', book).forEach(o => o.addEventListener('change', () => { total(); replay($('#total'), 'bump'); }));
   total();
   book.addEventListener('submit', e => {
     e.preventDefault();
     const extras = $$('[name=extra]:checked', book).map(x => x.value);
     const text = [
       `Namaste! I would like to book the ${title}.`,
+      option() && `Option: ${option().value} (${inr(price)} per person)`,
       book.dataset.dates && 'Dates: ' + book.dataset.dates,
       date?.value && 'Start date: ' + new Date(date.value + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
       'Travellers: ' + people.value,

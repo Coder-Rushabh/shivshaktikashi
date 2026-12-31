@@ -5,6 +5,12 @@ export const site = {
   tel: '+919219023673',
   whatsapp: '919219023673', // country code is required by wa.me
   email: 'info@shivshaktikashi.com',
+  email2: 'shivshaktikashivns@gmail.com',
+  socials: [ // name, icon in src/icons, link
+    ['Instagram', 'instagram-logo-fill', 'https://www.instagram.com/shivashakti_kashi'],
+    ['Facebook', 'facebook-logo-fill', 'https://www.facebook.com/share/1A7gzf5f1m/'],
+    ['YouTube', 'youtube-logo-fill', 'https://youtube.com/@shivshaktikashitravels'],
+  ],
   address: 'Dashashwamedh, Varanasi, UP 221001',
 };
 
@@ -18,18 +24,83 @@ export const stats = [
 // Home page carousel. `photo` is a key in photos.json.
 export const slides = [
   { photo: 'hero', name: 'Kashi', title: 'Experience Kashi like never before', text: 'Personalized spiritual journeys with VIP Darshan, expert guides, and seamless planning, from Kashi to the Himalaya.', link: '/packages', button: 'View tour packages' },
-  { photo: 'ayodhya', name: 'Ayodhya', title: 'Stand where Lord Ram was born', text: 'VIP Darshan at the Ram Mandir, Hanumangarhi Temple, and the evening aarti on the Sarayu.', link: '/packages?region=ayodhya', button: 'See Ayodhya tour' },
-  { photo: 'prayagraj', name: 'Prayagraj', title: 'Bathe where three rivers meet', text: 'A boat ride to the Triveni Sangam and a holy dip where Ganga, Yamuna, and Saraswati join.', link: '/packages?region=prayagraj', button: 'See Prayagraj tour' },
-  { photo: 'himalaya', name: 'Himalaya', title: 'Find stillness in the Himalaya', text: 'Six days in Rishikesh and Haridwar, with yoga, temple treks, and Ganga Aarti at Har Ki Pauri.', link: '/packages?region=himalaya', button: 'See Himalaya retreat' },
+  { photo: 'ayodhya', name: 'Ayodhya', title: 'Stand where Lord Ram was born', text: 'Shri Ram Janmabhoomi Mandir, Hanuman Garhi, Kanak Bhawan, and the Saryu ghat, in one day from Varanasi.', region: 'ayodhya', button: 'See Ayodhya tour' },
+  { photo: 'prayagraj', name: 'Prayagraj', title: 'Bathe where three rivers meet', text: 'A boat ride to the Triveni Sangam and a holy dip where Ganga, Yamuna, and Saraswati join.', region: 'prayagraj', button: 'See Prayagraj tour' },
+  { photo: 'jageshwar', name: 'Himalaya', title: 'Find stillness in the Himalaya', text: 'Haidakhan, Kainchi Dham, the Mahavatar Babaji Caves, and full moon meditation at Kasar Devi. 15 to 23 February 2027.', region: 'himalaya', button: 'See Himalaya journey' },
 ];
 
 export const destinations = [
   { region: 'kashi', name: 'Kashi', hi: 'काशी', line: 'The eternal city of Lord Shiva' },
   { region: 'ayodhya', name: 'Ayodhya', hi: 'अयोध्या', line: 'The sacred birthplace of Lord Ram' },
   { region: 'prayagraj', name: 'Prayagraj', hi: 'प्रयागराज', line: 'Confluence of three sacred rivers' },
-  { region: 'himalaya', name: 'Himalaya', hi: 'हिमालय', line: 'Yoga capital and mountain temples' },
+  { region: 'himalaya', name: 'Himalaya', hi: 'हिमालय', line: 'Mountain ashrams, caves and temples' },
   { region: 'bodhgaya', name: 'Bodh Gaya', hi: 'बोधगया', line: 'Where Buddha attained Nirvana' },
   { region: 'naimisaranya', name: 'Naimisaranya', hi: 'नैमिषारण्य', line: 'Ancient forest of the Vedas' },
+];
+
+// Trip photos on the home page, one list per column. To add one, put a .webp file in
+// src/assets/trips and list it here: [file name, width, height, description].
+export const tripPhotos = [
+  [['ghat-steps', 837, 1100, 'Yatris on the steps of a Varanasi ghat below its temples'], ['mahabodhi', 880, 1100, 'Mahabodhi Temple and its flower garden at sunset, Bodh Gaya']],
+  [['yamuna-bridge', 1300, 835, 'Boat on the Yamuna beside the New Yamuna Bridge, Prayagraj'], ['ram-mandir', 1300, 851, 'Pilgrims gathered at the Ram Mandir in Ayodhya'], ['ghats-panorama', 1300, 731, 'Varanasi ghats seen from a boat on the Ganga']],
+  [['prayagraj-night', 886, 1100, 'Lit temple above the riverside lights of Prayagraj at night'], ['../theme/hero-temple', 736, 1104, 'Temple spire seen through a carved stone gateway at night']],
+];
+
+// Photos of our own guests, one list per row on the home page. Same format as tripPhotos.
+export const guestPhotos = [
+  [['yatris-airport', 1300, 586, 'Group of yatris at the airport with their boarding passes'], ['yatris-babaji-cave', 825, 1100, 'Yatris on the stone steps outside the Cave of Mahavatar Babaji'], ['yatri-at-cave', 839, 1100, 'Yatri in a white shawl below the Cave of Mahavatar Babaji']],
+  [['yatris-babaji-trail', 1080, 801, 'Group of yatris at the start of the path to Mahavatar Babaji’s cave'], ['yatris-together', 1280, 960, 'Yatris sitting together for a group photo indoors'], ['yatris-meditating', 825, 1100, 'Yatris seated in meditation before a shrine'], ['shrine-idol', 825, 1100, 'White idol draped in orange cloth and garlands inside the shrine']],
+];
+
+// The rest of the /gallery page. Its "yatris" part also shows every photo in guestPhotos.
+export const galleryGuests = [
+  ['yatris-by-the-ganga', 825, 1100, 'Four travellers smiling beside boats on the Ganga'],
+  ['yatri-meditating', 825, 1100, 'Traveller in a blue woollen hat meditating cross-legged'],
+  ['yatris-on-the-sand', 1200, 900, 'Three travellers with arms around each other in front of a ghat'],
+  ['yatris-ghat-steps', 1200, 900, 'Yatris with tilak on their foreheads sitting on ghat steps'],
+  ['yatris-temple-courtyard', 1200, 900, 'Large group of yatris standing in a carved stone temple courtyard'],
+  ['yatris-mahabodhi-gate', 1200, 900, 'Yatris at the entrance to the Mahabodhi Temple, Bodh Gaya'],
+  ['yatris-bodhi-tree', 825, 1100, 'Yatris under the spreading branches of a sacred tree beside a golden shrine'],
+  ['yatris-stupa-meditation', 825, 1100, 'Four yatris meditating on a wooden platform near a stone stupa'],
+  ['yatris-planting', 1200, 900, 'Group planting a sapling together'],
+  ['yatris-group-outdoors', 1200, 900, 'Group standing together outside a house in the sun'],
+  ['yatris-cafe', 1200, 900, 'Group standing outside the Cavehito restaurant'],
+  ['yatris-roadside', 1200, 900, 'Five people smiling on a tree-lined road'],
+  ['yatris-forest-road', 1200, 900, 'Group selfie beside a wooded road'],
+  ['yatris-painted-forest', 1200, 900, 'Group seated under an artificial tree beside a white horse statue'],
+  ['yatris-evening', 1200, 900, 'Group selfie at an evening gathering'],
+  ['yatris-evening-saris', 1200, 900, 'Women in bright silk saris at an evening gathering'],
+  ['yatris-satsang-hall', 1200, 900, 'Group standing together in a hall'],
+  ['yatris-hall-selfie', 1200, 900, 'Smiling group selfie in a hall'],
+  ['yatris-meditation-event', 825, 1100, 'Five people in front of a Pyramid Spiritual Societies Movement banner'],
+  ['yatris-pyramid-room', 1200, 900, 'People seated under small meditation pyramids'],
+  ['yatris-meditation-hall', 1200, 900, 'Group gathered in a hall with portraits of spiritual teachers'],
+];
+export const galleryPlaces = [
+  ['tulsi-ghat-sadhu', 825, 1100, 'Man in yellow robes seated at Tulsi Ghat, Varanasi'],
+  ['tulsi-ghat-writing', 825, 1100, 'Man in white writing on the steps of Tulsi Ghat, Varanasi'],
+  ['assi-ghat', 825, 1100, 'Temple above the steps of Assi Ghat, Varanasi'],
+  ['ghat-umbrella', 825, 1100, 'Large wooden umbrella over platforms on a ghat'],
+  ['shivling-marigolds', 1100, 820, 'Shivling decorated with marigolds and rose petals'],
+  ['ghat-towers', 540, 539, 'Towers painted with Lord Shiva above ghat steps'],
+  ['ganga-boats', 733, 1100, 'Boats moored on a misty river beside stone steps'],
+  ['aarti-lamps', 736, 968, 'Priests raising tiered lamps during the evening aarti'],
+  ['round-pond', 736, 385, 'Circular sacred pond with a red wall and temples behind'],
+  ['ram-mandir-night', 825, 1100, 'Ram Mandir in Ayodhya lit up at night'],
+  ['mahabodhi-night', 825, 1100, 'Mahabodhi Temple glowing red at night, Bodh Gaya'],
+  ['great-buddha', 825, 1100, 'Great Buddha statue at the end of a marble path, Bodh Gaya'],
+];
+
+// The trail on the home page map, in travelling order. The last value is the region whose packages
+// a stop opens; stops with no package open WhatsApp. Pin positions are in india-map.json.
+export const trail = [
+  ['bodhgaya', 'Bodh Gaya', 'Where Buddha attained enlightenment', 'bodhgaya'],
+  ['kashi', 'Kashi', 'The eternal city of Lord Shiva', 'kashi'],
+  ['prayagraj', 'Prayagraj', 'Confluence of three sacred rivers', 'prayagraj'],
+  ['ayodhya', 'Ayodhya', 'The sacred birthplace of Lord Ram', 'ayodhya'],
+  ['naimisaranya', 'Naimisaranya', 'Ancient forest of the Vedas', 'naimisaranya'],
+  ['himalaya', 'Rishikesh and Haridwar', 'Yoga capital and Himalayan foothills', ''],
+  ['kumaon', 'Kumaon', 'Haidakhan, Kainchi Dham and Jageshwar', 'himalaya'],
 ];
 
 export const steps = [
@@ -58,12 +129,12 @@ export const faqs = [
 ];
 
 export const cityPages = [
-  { slug: 'varanasi-tour-package', region: 'kashi', title: 'Varanasi Tour Package', lead: 'VIP darshan, Ganga Aarti, and expert spiritual guides.', heading: 'Why visit Varanasi (Kashi)?',
-    body: ['Varanasi, also known as Kashi or Banaras, is one of the world’s oldest living cities and the spiritual capital of India. Situated on the sacred banks of the Ganga, this city has been a center of learning, culture, and spirituality for over 3,000 years. Lord Shiva himself is said to reside here eternally.', 'Our Varanasi tour packages are crafted to give you an authentic spiritual experience, from the Ganga Aarti at Dashashwamedh Ghat to a pre-dawn boat ride on the sacred river. Our local experts handle everything so you can focus entirely on your spiritual journey.'],
-    includes: ['VIP Darshan at Kashi Vishwanath Temple', 'Sunrise boat ride on the sacred Ganga', 'Ganga Aarti at Dashashwamedh Ghat', 'Expert spiritual guide (English/Hindi)', 'Sarnath, where Buddha first preached', 'All temple entry passes and fees', 'AC vehicle transfers throughout', 'Comfortable hotel near the ghats'] },
-  { slug: 'ayodhya-tour-package', region: 'ayodhya', title: 'Ayodhya Tour Package', lead: 'Ram Mandir VIP darshan, Sarayu Aarti, and expert guides.', heading: 'The sacred city of Lord Ram',
-    body: ['Ayodhya, the birthplace of Lord Ram, is one of the seven holiest cities in Hinduism. With the opening of the grand Ram Mandir, Ayodhya has become one of India’s most visited spiritual destinations, drawing millions of devotees every year.', 'Our Ayodhya tour package covers the full glory of this sacred city, from VIP darshan at the Ram Mandir to the Sarayu River Aarti at Ram ki Paidi. Our Ramayana scholar guides bring the epics to life as you walk the same lanes that Lord Ram walked.'],
-    includes: ['VIP Darshan at Ram Mandir', 'Ram Janmabhoomi complex tour', 'Evening Sarayu River Aarti', 'Hanumangarhi Temple', 'Kanak Bhawan (Sita-Ram temple)', 'Expert Ramayana scholar guide', 'AC vehicle transfers', 'Comfortable hotel near Ram Mandir'] },
+  { slug: 'varanasi-tour-package', region: 'kashi', title: 'Varanasi Tour Package', lead: 'Temple darshan, Ganga Aarti, and a morning boat ride past the ghats.', heading: 'Why visit Varanasi (Kashi)?',
+    body: ['Varanasi, also known as Kashi or Banaras, is one of the world’s oldest living cities and the spiritual capital of India. Situated on the sacred banks of the Ganga, this city has been a center of learning, culture, and spirituality for over 3,000 years. Lord Shiva himself is said to reside here eternally.', 'Our Varanasi tour packages are crafted to give you an authentic spiritual experience, from the Ganga Aarti at Assi Ghat to a morning boat ride on the sacred river. Our local experts handle everything so you can focus entirely on your spiritual journey.'],
+    includes: ['Kashi Vishwanath Temple and Corridor', 'Kaal Bhairav, Annapurna, and Vishalakshi temples', 'Evening and morning aarti at Assi Ghat', 'Morning boat ride past all the ghats', 'Sankat Mochan, Durga Kund, and Tulsi Manas temples', 'New Vishwanath Temple at BHU', 'Pickup and drop at the airport or railway station', 'One night’s hotel stay, with meals'] },
+  { slug: 'ayodhya-tour-package', region: 'ayodhya', title: 'Ayodhya Tour Package', lead: 'Ram Mandir darshan and the Saryu ghat in one day from Varanasi.', heading: 'The sacred city of Lord Ram',
+    body: ['Ayodhya, the birthplace of Lord Ram, is one of the seven holiest cities in Hinduism. With the opening of the grand Ram Mandir, Ayodhya has become one of India’s most visited spiritual destinations, drawing millions of devotees every year.', 'Our Ayodhya tour leaves Varanasi early in the morning and returns the same night. It covers the city’s main temples, Ram Ki Paidi, and the Saryu ghat. You can add our guide, who speaks Hindi, English, Telugu, and Kannada.'],
+    includes: ['Shri Ram Janmabhoomi Mandir darshan', 'Hanuman Garhi and Kanak Bhawan', 'Dashrath Mahal', 'Ram Ki Paidi and Saryu Ghat', 'Private AC Ertiga from Varanasi and back', 'Breakfast, lunch, and evening tea', 'Optional guide and dinner'] },
 ];
 
 export const posts = [
@@ -83,7 +154,7 @@ export const posts = [
 <h2>VIP darshan</h2><p>VIP darshan passes grant priority access, reducing waiting time significantly. During festival seasons, regular queues can be 4–6 hours long. ShivShaktiKashi arranges official VIP passes for all our pilgrims.</p>
 <h2>How to reach</h2><ul><li><strong>By air:</strong> Maharishi Valmiki International Airport, Ayodhya (15 km)</li><li><strong>By train:</strong> Ayodhya Junction (2 km from Ram Mandir)</li><li><strong>By road:</strong> Well-connected from Lucknow (135 km), Varanasi (200 km)</li></ul>
 <h2>Nearby temples</h2><ol><li><strong>Hanumangarhi:</strong> Must visit before Ram Mandir</li><li><strong>Kanak Bhawan:</strong> Where Sita and Ram received gifts</li><li><strong>Nageshwarnath Temple:</strong> Ancient Shiva temple</li><li><strong>Sita Ki Rasoi:</strong> Mythological kitchen of Sita</li></ol>
-<h2>Our Ayodhya package</h2><p>Book our <a href="/packages/ayodhya-ram-mandir-tour">Ayodhya Ram Mandir Tour</a> for a hassle-free pilgrimage with VIP darshan, comfortable accommodation, and an expert Ramayana scholar guide.</p>` },
+<h2>Visit Ayodhya with us</h2><p>Our <a href="/packages/ayodhya-one-day-tour">Ayodhya One Day Spiritual Tour</a> leaves from Varanasi by private AC car, from ₹1,800 per person.</p>` },
   { slug: 'ganga-aarti-varanasi-guide', region: 'kashi', photo: 'aarti', type: 'Experience guide', topic: 'Ganga Aarti', title: 'Ganga Aarti at Varanasi: What to Expect & How to Get the Best View', author: 'Team ShivShaktiKashi', date: '28 January 2026', mins: 6,
     excerpt: 'The Ganga Aarti at Dashashwamedh Ghat is India’s most spectacular spiritual event. Here’s everything you need to know to experience it perfectly.',
     html: `<p>The Ganga Aarti at Dashashwamedh Ghat in Varanasi is a spiritual spectacle that has continued unbroken for centuries. Every evening at sunset, priests perform an elaborate ritual with fire lamps, conch shells, and Vedic chants that fills the air with divine energy.</p>
@@ -103,5 +174,5 @@ export const posts = [
 <h2>Top yoga and meditation centers</h2><ol><li><strong>Parmarth Niketan:</strong> Evening Ganga Aarti is unmissable</li><li><strong>Swami Rama Sadhaka Grama:</strong> Advanced practices</li><li><strong>Yoga Niketan:</strong> Authentic Hatha yoga</li><li><strong>Anand Prakash Ashram:</strong> Comprehensive programs</li></ol>
 <h2>The Ganga Aarti at Parmarth Niketan</h2><p>Every evening, the Parmarth Niketan’s Ganga Aarti is a mystical experience. Hundreds gather on the ghats, floating diyas on the Ganga, while devotional songs fill the mountain air.</p>
 <h2>Neelkanth Mahadev trek</h2><p>One of the most spiritually charged hikes in India — a 12 km trek through forest to reach the temple where Lord Shiva drank the cosmic poison, Halahala.</p>
-<h2>Our Himalaya retreat package</h2><p>Our <a href="/packages/himalaya-spiritual-retreat">6-day package</a> combines yoga sessions, the Neelkanth trek, Haridwar visits, and the ultimate Devprayag — where the Ganga officially begins.</p>` },
+<h2>Travel to the Himalaya with us</h2><p>Our <a href="/packages/himalaya-spiritual-journey-2027">Himalaya Spiritual Journey</a> leaves Kashi on 15 February 2027 for Haidakhan, Kainchi Dham, the Mahavatar Babaji Caves, and Kasar Devi. For a Rishikesh trip, <a href="https://wa.me/919219023673?text=Namaste!%20I%20want%20to%20plan%20a%20Rishikesh%20yatra.">message us on WhatsApp</a>.</p>` },
 ];

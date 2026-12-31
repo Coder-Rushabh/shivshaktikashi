@@ -30,7 +30,7 @@ if (!calm) {
     now.forEach(el => { seen.unobserve(el); $$('dd', el).forEach(count); });
     play(now);
   }, { rootMargin: '0px 0px -8% 0px' });
-  $$('.head, .stats > div, .rail > *, .bento > *, .budgets > *, .how li, .invite, .cols3 > *, .split > *, .quote, .skyline, .row, .panel, .acc > *, .picks > label, footer .about, .pills, .cols > *').forEach(el => {
+  $$('.head, .stats > div, .rail > *, .bento > *, .budgets > *, .how li, .invite, .cols3 > *, .split > *, .quote, .skyline, .row, .panel, .acc > *, .picks > label, footer .talk, .cols > *').forEach(el => {
     if (el.parentElement.closest('.wait')) return;
     // Cards past the right edge would never be "seen" until scrolled to, so leave them be.
     const box = el.getBoundingClientRect();
@@ -50,7 +50,7 @@ const setMenu = open => {
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 drops.forEach(d => d.addEventListener('toggle', () => { if (d.open) drops.forEach(o => { if (o !== d) o.open = false; }); }));
 const closeAll = () => { drops.forEach(d => { d.open = false; }); setMenu(false); };
-addEventListener('click', e => { if (!e.target.closest('.glass') || e.target.closest('#nav a')) closeAll(); });
+addEventListener('click', e => { if (!e.target.closest('.top') || e.target.closest('#nav a')) closeAll(); });
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   const open = drops.find(d => d.open);
@@ -130,14 +130,16 @@ const send = (form, lines) => { location.href = `https://wa.me/${form.dataset.wa
 
 const enquire = $('form.enquire');
 if (enquire) {
-  const { title, price } = enquire.dataset, people = enquire.elements.people;
-  const total = () => { if (+price) $('#total').textContent = inr(price * (+people.value || 1)); };
+  const { title } = enquire.dataset, people = enquire.elements.people, option = () => $('[name=option]:checked', enquire);
+  let price = enquire.dataset.price;
+  const total = () => { price = option()?.dataset.price || price; if (+price) $('#total').textContent = inr(price * (+people.value || 1)); };
   people.addEventListener('input', () => { total(); if (+price) bump($('#total')); });
+  $$('[name=option]', enquire).forEach(o => o.addEventListener('change', () => { total(); bump($('#total')); }));
   total();
   enquire.addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(enquire), extras = f.getAll('extra');
-    send(enquire, [`Namaste! I am ${f.get('name').trim()} and I would like to know more about the ${title}.`, day(f.get('date')), 'Travellers: ' + f.get('people'), extras.length && 'Add-ons: ' + extras.join(', '), !+price && 'Please share the price.', f.get('note').trim() && 'Note: ' + f.get('note').trim()]);
+    send(enquire, [`Namaste! I am ${f.get('name').trim()} and I would like to know more about the ${title}.`, option() && `Option: ${option().value} (${inr(price)} per person)`, day(f.get('date')), 'Travellers: ' + f.get('people'), extras.length && 'Add-ons: ' + extras.join(', '), !+price && 'Please share the price.', f.get('note').trim() && 'Note: ' + f.get('note').trim()]);
   });
 }
 
