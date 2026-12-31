@@ -54,3 +54,17 @@ export async function responsive({ root, out }) {
   }));
   return made.size;
 }
+
+// Background textures in a stylesheet: AVIF where the browser has it, the original WebP elsewhere
+export async function backgrounds(css, { root, out }) {
+  const cache = join(root, 'node_modules/.cache/ssk-images'), made = new Map();
+  for (const [, src] of css.matchAll(/url\((\/assets\/[^)]+\.webp)\)/g)) {
+    if (made.has(src)) continue;
+    const bytes = readFileSync(join(root, 'src', src));
+    const name = `${basename(src, '.webp')}-bg-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.avif`, file = join(cache, name);
+    if (!existsSync(file)) { writeFileSync(file + '.tmp', await sharp(bytes).avif({ quality: 45, effort: 5 }).toBuffer()); renameSync(file + '.tmp', file); }
+    copyFileSync(file, join(out, 'assets/r', name));
+    made.set(src, `image-set(url(/assets/r/${name}) type("image/avif"),url(${src}) type("image/webp"))`);
+  }
+  return css.replace(/url\((\/assets\/[^)]+\.webp)\)/g, (all, src) => made.get(src));
+}

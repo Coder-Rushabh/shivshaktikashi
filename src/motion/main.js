@@ -15,7 +15,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const lenis = new Lenis({
   autoRaf: false,
   lerp: .12,
-  anchors: { offset: -88 },
+  anchors: true,
   prevent: el => el.matches?.('dialog, .nav.open'),
 });
 lenis.on('scroll', ScrollTrigger.update);

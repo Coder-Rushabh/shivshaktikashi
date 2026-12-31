@@ -288,4 +288,4 @@ nav.open{animation:menu .3s var(--ease)}
 }
 @media print{.wait{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:23rem){.logo{font-size:1.15rem;gap:.35rem}.logo svg{width:1.6rem;height:1.6rem}.brand{gap:.4rem}.menu span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:23rem){.hero .wrap>*,.say>*{min-width:0;max-width:calc(100vw - 2.5rem)}.logo{font-size:1.15rem;gap:.35rem}.logo svg{width:1.6rem;height:1.6rem}.brand{gap:.4rem}.menu span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

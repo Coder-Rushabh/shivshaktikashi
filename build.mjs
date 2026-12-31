@@ -10,7 +10,7 @@ import { gzipSync } from 'node:zlib';
 import esbuild from 'esbuild';
 import { services } from './src/content/services.mjs';
 import { policies } from './src/content/policies.mjs';
-import { fit, responsive } from './src/images.mjs';
+import { backgrounds, fit, responsive } from './src/images.mjs';
 import { site, policyDate, agree, stats, destinations, slides, steps, stories, faqs, cityPages, posts, tripPhotos, guestPhotos, galleryGuests, galleryPlaces, trail } from './src/content/site.mjs';
 import { buildV2 } from './src/v2/pages.mjs';
 
@@ -27,13 +27,14 @@ const hello = wa('Namaste! I want to book a spiritual yatra. Please help!');
 const place = r => destinations.find(d => d.region === r);
 const img = (key, { alt = photos[key].alt, eager = false, box } = {}) =>
   `<img src="/assets/images/${key}.webp" sizes="${fit(photos[key].w / photos[key].h, ...box)}" width="${photos[key].w}" height="${photos[key].h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+// Phones ask for a little less than the box, which can't be seen behind the dark shading.
 // Largest box each kind of photo fills: [media query, width, height]. See fit() in src/images.mjs.
 const M = '(max-width:44rem)', T = '(max-width:60rem)';
 const box = {
-  slide: [[M, '100vw', '524px'], ['', '128vw', '736px']], low: [['', '98vw', '576px']],
-  place: [['', '320px', '436px']], fan: [[M, '250px', '374px'], ['', '340px', '504px']],
-  frame: [[M, '92vw', '512px'], ['', '1216px']], tall: [[M, '340px', '442px'], ['', '490px', '642px']],
-  big: [[M, '92vw', '416px'], [T, '93vw', '436px'], ['', '600px', '724px']],
+  slide: [[M, '100vw', '360px'], ['', '128vw', '736px']], low: [['', '98vw', '576px']],
+  place: [[M, '280px', '300px'], ['', '320px', '436px']], fan: [[M, '250px', '300px'], ['', '340px', '504px']],
+  frame: [[M, '92vw', '340px'], ['', '1216px']], tall: [[M, '340px', '442px'], ['', '490px', '642px']],
+  big: [[M, '92vw', '340px'], [T, '93vw', '436px'], ['', '600px', '724px']],
   card: [[M, '92vw', '69vw'], [T, '46vw', '35vw'], ['', '590px', '443px']],
   strip: [[M, '200px', '208px'], ['', '330px', '336px']], credit: [['', '112px', '84px']],
   detail: [[T, '93vw', '62vw'], ['', '724px', '483px']], article: [[M, '92vw', '61vw'], ['', '672px', '448px']],
@@ -363,7 +364,7 @@ await esbuild.build({
 rmSync(join(out, 'assets/ui.js'));
 for (const f of ['style', 'v2', 'ui']) {
   const file = join(out, `assets/${f}.css`);
-  writeFileSync(file, (await esbuild.transform(readFileSync(file, 'utf8'), { loader: 'css', minify: true })).code);
+  writeFileSync(file, (await esbuild.transform(await backgrounds(readFileSync(file, 'utf8'), { root, out }), { loader: 'css', minify: true })).code);
 }
 
 // Styles and scripts get a version in their address, so they can be cached and still update at once

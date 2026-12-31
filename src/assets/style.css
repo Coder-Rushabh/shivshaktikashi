@@ -425,7 +425,7 @@ body:has(.bar) .chat{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
  .foot{grid-template-columns:1fr 1fr}
  .legal{grid-template-columns:1fr auto}.legal>:last-child{grid-column:1/-1;text-align:left}
 }
-@media(max-width:23rem){.top .wrap{gap:.4rem}.logo{font-size:1.15rem;gap:.35rem}.logo svg{width:1.6rem;height:1.6rem}.menu span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.menu{min-width:2.75rem;justify-content:center}.topline .wrap{font-size:.82rem;gap:.5rem}}
+@media(max-width:23rem){.cta .btn{padding-inline:.8rem;font-size:1.0625rem}.top .wrap{gap:.4rem}.logo{font-size:1.15rem;gap:.35rem}.logo svg{width:1.6rem;height:1.6rem}.menu span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.menu{min-width:2.75rem;justify-content:center}.topline .wrap{font-size:.82rem;gap:.5rem}}
 @media(max-width:22rem){.names{gap:.5rem}.names button{font-size:.8125rem}}
 /* motion: all of it switches off for visitors who ask for reduced motion */
 @media(prefers-reduced-motion:no-preference){
