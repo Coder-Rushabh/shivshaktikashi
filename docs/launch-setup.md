@@ -5,7 +5,6 @@ The parts of the launch that need your own accounts. Do them in this order, afte
 ## 1. Before anything else
 
 - [ ] Put the new site live. Search Console, Bing and the speed check all read the live address.
-- [ ] If you deploy with the Hostinger workflow, add `- run: npm ci` before `- run: npm run build` in `.github/workflows/deploy-hostinger.yml`. The build now needs its packages installed.
 - [ ] Get the full street address (building, lane, landmark). Update `address` and `postal` in `src/content/site.mjs`.
 
 ## 2. Google Search Console
