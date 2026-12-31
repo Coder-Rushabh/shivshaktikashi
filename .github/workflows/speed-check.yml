@@ -1,0 +1,40 @@
+# Tests the live site with Lighthouse on Mondays and Thursdays. GitHub emails you if a page is
+# slower or heavier than the limits below. Scheduled runs only start once this file is on main.
+name: Speed check
+
+on:
+  schedule:
+    - cron: '30 3 * * 1,4' # 9:00 AM in India
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE: https://shivshaktikashi.com
+      MIN_SCORE: 80 # performance, out of 100
+      MAX_KB: 1500
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test pages
+        shell: bash
+        run: |
+          failed=0
+          echo '| Page | Performance | SEO | Accessibility | Weight | LCP |' >> "$GITHUB_STEP_SUMMARY"
+          echo '|---|---|---|---|---|---|' >> "$GITHUB_STEP_SUMMARY"
+          for path in / /packages /packages/ayodhya-one-day-tour /services/temple-darshan-in-varanasi /gallery; do
+            npx --yes lighthouse@13 "$SITE$path" --quiet --chrome-flags="--headless=new" --only-categories=performance,seo,accessibility --output=json --output-path=report.json
+            node -e '
+              const r = JSON.parse(require("fs").readFileSync("report.json")), c = r.categories, s = k => Math.round(c[k].score * 100);
+              const kb = Math.round(r.audits["total-byte-weight"].numericValue / 1024);
+              require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, `| ${process.argv[1]} | ${s("performance")} | ${s("seo")} | ${s("accessibility")} | ${kb} KB | ${r.audits["largest-contentful-paint"].displayValue} |\n`);
+              if (s("performance") < +process.env.MIN_SCORE || kb > +process.env.MAX_KB) { console.log(`::error::${process.argv[1]} scored ${s("performance")} and weighs ${kb} KB`); process.exit(1); }
+            ' "$path" || failed=1
+          done
+          exit $failed

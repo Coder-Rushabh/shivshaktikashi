@@ -12,18 +12,33 @@ export const site = {
     ['YouTube', 'youtube-logo-fill', 'https://youtube.com/@shivshaktikashitravels'],
   ],
   address: 'Dashashwamedh, Varanasi, UP 221001',
+  // The same address in parts, for Google. Keep it identical to the Google Business Profile.
+  postal: { streetAddress: 'Dashashwamedh', addressLocality: 'Varanasi', addressRegion: 'Uttar Pradesh', postalCode: '221001', addressCountry: 'IN' },
+  // Paste the IDs here. Analytics loads only after a visitor agrees, and the cookie banner,
+  // "Cookie settings" link and privacy policy text appear by themselves once an ID is set.
+  analytics: {
+    ga4: process.env.GA4_ID || '', // Google Analytics, looks like G-XXXXXXXXXX
+    clarity: process.env.CLARITY_ID || '', // Microsoft Clarity project ID
+  },
+  // Codes from the "HTML tag" method: only the content="…" value
+  verify: { google: '', bing: '' },
 };
 
-export const stats = [
-  ['100+', 'Journeys completed'],
-  ['5+ years', 'Local expertise'],
-  ['4.9 / 5', 'Customer rating'],
-  ['100%', 'Verified guides'],
+// Bump this date whenever the privacy policy or terms change. Booking messages quote it, so the
+// WhatsApp chat is a dated record of what each guest accepted.
+export const policyDate = '31 December 2026';
+export const agree = `<label class="agree"><input type="checkbox" name="agree" value="${policyDate}" required><span>I am 18 or over, and I accept the <a href="/terms" target="_blank">terms</a>, <a href="/refunds" target="_blank">refund policy</a> and <a href="/privacy" target="_blank">privacy policy</a>.</span></label>`;
+
+export const stats = [ // only facts that can be shown to be true
+  ['2021', 'Serving yatris since'],
+  ['6', 'Sacred regions'],
+  ['4', 'Languages our guide speaks'],
+  ['7', 'Stops on our sacred trail'],
 ];
 
 // Home page carousel. `photo` is a key in photos.json.
 export const slides = [
-  { photo: 'hero', name: 'Kashi', title: 'Experience Kashi like never before', text: 'Personalized spiritual journeys with VIP Darshan, expert guides, and seamless planning, from Kashi to the Himalaya.', link: '/packages', button: 'View tour packages' },
+  { photo: 'hero', name: 'Kashi', title: 'Experience Kashi like never before', text: 'Personalized spiritual journeys with local guides and careful planning, from Kashi to the Himalaya.', link: '/packages', button: 'View tour packages' },
   { photo: 'ayodhya', name: 'Ayodhya', title: 'Stand where Lord Ram was born', text: 'Shri Ram Janmabhoomi Mandir, Hanuman Garhi, Kanak Bhawan, and the Saryu ghat, in one day from Varanasi.', region: 'ayodhya', button: 'See Ayodhya tour' },
   { photo: 'prayagraj', name: 'Prayagraj', title: 'Bathe where three rivers meet', text: 'A boat ride to the Triveni Sangam and a holy dip where Ganga, Yamuna, and Saraswati join.', region: 'prayagraj', button: 'See Prayagraj tour' },
   { photo: 'jageshwar', name: 'Himalaya', title: 'Find stillness in the Himalaya', text: 'Haidakhan, Kainchi Dham, the Mahavatar Babaji Caves, and full moon meditation at Kasar Devi. 15 to 23 February 2027.', region: 'himalaya', button: 'See Himalaya journey' },
@@ -104,13 +119,16 @@ export const trail = [
 ];
 
 export const steps = [
-  ['Connect with us', 'Send your trip details or message us on WhatsApp. We respond in under 30 minutes.'],
+  ['Connect with us', 'Send your trip details or message us on WhatsApp. We reply as soon as we can.'],
   ['Customize your yatra', 'Tell us your dates, budget, and preferences. We build your personalized itinerary.'],
   ['Confirm your booking', 'Receive all passes and details. Your spiritual journey is set.'],
   ['Experience the divine', 'We handle all logistics. You focus on prayer, peace, and transformation.'],
 ];
 
-export const stories = [
+// Reviews are hidden until each one is confirmed as a real guest who agreed to be quoted: publishing
+// invented reviews is an unfair trade practice. Delete any that are not real, then set this to true.
+const storiesConfirmed = false;
+export const stories = !storiesConfirmed ? [] : [
   ['The VIP darshan at Kashi Vishwanath was seamless, and watching the Ganga Aarti from the best spot was a memory I’ll carry forever. The guide was knowledgeable and deeply spiritual.', 'Priya Sharma', 'Delhi', 'Kashi Darshan Package'],
   ['The team arranged everything perfectly — VIP passes, hotel near the temple, and a scholar guide who explained every detail of the Ramayana. Truly a divine experience for our family.', 'Rajesh Gupta', 'Mumbai', 'Ayodhya Ram Mandir Tour'],
   ['The holy bath at Triveni Sangam was transformational. Our guide was wonderful and helped us understand the spiritual significance of each place.', 'Sunita Devi', 'Patna', 'Prayagraj Sangam Special'],
@@ -120,19 +138,19 @@ export const stories = [
 ];
 
 export const faqs = [
-  ['Do you manage temple VIP darshan?', 'Yes. We facilitate official temple darshan tickets and arrange expert priests (Purohits) who guide you through rituals at Kashi Vishwanath and all major temples. VIP access is available for all our packages.'],
-  ['Are your trips suitable for senior citizens?', 'Absolutely. We prioritize comfort for seniors: door-to-door AC transport, minimal walking routes, elevator-accessible hotels near holy sites, and dedicated support staff throughout the journey.'],
+  ['Can you help with darshan bookings?', 'Yes. Where a temple offers special darshan or puja tickets, we can help you book them. Tickets depend on the temple’s own rules, prices and availability, so we can’t promise them. We can also arrange a priest for rituals if you ask.'],
+  ['Are your trips suitable for senior citizens?', 'Many are. Tell us about any walking limits, stairs or medical needs when you enquire, and we’ll suggest a route and hotels to suit. Some journeys, such as the trek to the Mahavatar Babaji Cave, involve steep walking.'],
   ['What is the best time to visit Kashi and Ayodhya?', 'October to March is ideal. Major festivals like Dev Deepawali (Kashi, November) and Ram Navami (Ayodhya, March–April) offer peak spiritual experiences, with higher crowds.'],
-  ['Can I customize my package?', 'Yes. Every package is fully customizable. You can add nights, upgrade hotels, add special ceremonies, or combine multiple destinations. Contact us on WhatsApp and we’ll build your itinerary.'],
-  ['What’s included in the VIP Darshan service?', 'Priority queue access (bypassing 4–6 hour regular lines), a dedicated temple coordinator, official darshan passes, and a personal Pandit for individual puja during the visit.'],
-  ['How do I get started with booking?', 'Choose a package and send your details on WhatsApp, or message us directly on +91 92190 23673. We respond within 30 minutes with a personalized itinerary and quote.'],
+  ['Can I customize my package?', 'Yes. Packages can be changed to suit you. You can add nights, upgrade hotels, add special ceremonies, or combine multiple destinations. Contact us on WhatsApp and we’ll build your itinerary.'],
+  ['What will I pay in total?', 'Each package page lists what is included. Anything not listed there, such as special darshan tickets or personal shopping, is extra. We confirm the full price in writing, with any extras, before you pay anything.'],
+  ['How do I get started with booking?', 'Choose a package and send your details on WhatsApp, or message us directly on +91 92190 23673. We’ll reply with an itinerary and quote.'],
 ];
 
 export const cityPages = [
-  { slug: 'varanasi-tour-package', region: 'kashi', title: 'Varanasi Tour Package', lead: 'Temple darshan, Ganga Aarti, and a morning boat ride past the ghats.', heading: 'Why visit Varanasi (Kashi)?',
-    body: ['Varanasi, also known as Kashi or Banaras, is one of the world’s oldest living cities and the spiritual capital of India. Situated on the sacred banks of the Ganga, this city has been a center of learning, culture, and spirituality for over 3,000 years. Lord Shiva himself is said to reside here eternally.', 'Our Varanasi tour packages are crafted to give you an authentic spiritual experience, from the Ganga Aarti at Assi Ghat to a morning boat ride on the sacred river. Our local experts handle everything so you can focus entirely on your spiritual journey.'],
+  { slug: 'varanasi-tour-package', region: 'kashi', city: 'Varanasi', title: 'Tour Packages in Varanasi', description: 'Tour packages in Varanasi with Kashi Vishwanath darshan, Ganga Aarti at Assi Ghat, a morning boat ride, hotel stay, meals and pickup.', lead: 'Temple darshan, Ganga Aarti, and a morning boat ride past the ghats.', heading: 'Why visit Varanasi (Kashi)?',
+    body: ['Varanasi, also known as Kashi or Banaras, is one of the world’s oldest living cities and the spiritual capital of India. Situated on the sacred banks of the Ganga, this city has been a center of learning, culture, and spirituality for over 3,000 years. Lord Shiva himself is said to reside here eternally.', 'Our Varanasi tour packages are crafted to give you an authentic spiritual experience, from the Ganga Aarti at Assi Ghat to a morning boat ride on the sacred river. Our local team handles the arrangements so you can focus on your spiritual journey.'],
     includes: ['Kashi Vishwanath Temple and Corridor', 'Kaal Bhairav, Annapurna, and Vishalakshi temples', 'Evening and morning aarti at Assi Ghat', 'Morning boat ride past all the ghats', 'Sankat Mochan, Durga Kund, and Tulsi Manas temples', 'New Vishwanath Temple at BHU', 'Pickup and drop at the airport or railway station', 'One night’s hotel stay, with meals'] },
-  { slug: 'ayodhya-tour-package', region: 'ayodhya', title: 'Ayodhya Tour Package', lead: 'Ram Mandir darshan and the Saryu ghat in one day from Varanasi.', heading: 'The sacred city of Lord Ram',
+  { slug: 'ayodhya-tour-package', region: 'ayodhya', city: 'Ayodhya', title: 'Tour Packages in Ayodhya', description: 'Tour packages in Ayodhya from Varanasi: Ram Mandir, Hanuman Garhi, Kanak Bhawan and Saryu Ghat in one day by private AC car, from ₹1,800.', lead: 'Ram Mandir darshan and the Saryu ghat in one day from Varanasi.', heading: 'The sacred city of Lord Ram',
     body: ['Ayodhya, the birthplace of Lord Ram, is one of the seven holiest cities in Hinduism. With the opening of the grand Ram Mandir, Ayodhya has become one of India’s most visited spiritual destinations, drawing millions of devotees every year.', 'Our Ayodhya tour leaves Varanasi early in the morning and returns the same night. It covers the city’s main temples, Ram Ki Paidi, and the Saryu ghat. You can add our guide, who speaks Hindi, English, Telugu, and Kannada.'],
     includes: ['Shri Ram Janmabhoomi Mandir darshan', 'Hanuman Garhi and Kanak Bhawan', 'Dashrath Mahal', 'Ram Ki Paidi and Saryu Ghat', 'Private AC Ertiga from Varanasi and back', 'Breakfast, lunch, and evening tea', 'Optional guide and dinner'] },
 ];
@@ -148,10 +166,10 @@ export const posts = [
 <h2>Summer (April to June)</h2><p>Temperatures soar to 45°C but devoted pilgrims are undeterred. Spiritual energy is intense despite the heat. Nag Panchami and Akshaya Tritiya are celebrated with fervor.</p>
 <h2>Our recommendation</h2><p>For first-time visitors: <strong>October to February</strong>. Combine your visit with Dev Deepawali (November) for a once-in-a-lifetime experience.</p>` },
   { slug: 'ayodhya-ram-mandir-complete-guide', region: 'ayodhya', type: 'Destination guide', topic: 'Ayodhya', title: 'Ram Mandir Ayodhya: The Complete Pilgrim’s Guide 2026', author: 'Shivgovind Patel', date: '10 February 2026', mins: 9,
-    excerpt: 'Everything you need to know about visiting the magnificent Ram Mandir: darshan timings, VIP passes, nearby temples, and a complete itinerary.',
+    excerpt: 'Everything you need to know about visiting the magnificent Ram Mandir: darshan timings, passes, nearby temples, and a complete itinerary.',
     html: `<p>The Ram Mandir in Ayodhya is not just a temple — it’s the realization of a centuries-old dream and one of the most significant spiritual landmarks in Indian history.</p>
 <h2>Darshan timings</h2><p>The temple opens at <strong>6:30 AM</strong> and closes at <strong>11:00 PM</strong> with a midday break from 12:00–2:00 PM.</p>
-<h2>VIP darshan</h2><p>VIP darshan passes grant priority access, reducing waiting time significantly. During festival seasons, regular queues can be 4–6 hours long. ShivShaktiKashi arranges official VIP passes for all our pilgrims.</p>
+<h2>Darshan passes</h2><p>The temple trust issues its own darshan and aarti passes, and queues can be long during festivals. Check the trust’s current rules before you travel. We can help you apply, but passes depend on availability.</p>
 <h2>How to reach</h2><ul><li><strong>By air:</strong> Maharishi Valmiki International Airport, Ayodhya (15 km)</li><li><strong>By train:</strong> Ayodhya Junction (2 km from Ram Mandir)</li><li><strong>By road:</strong> Well-connected from Lucknow (135 km), Varanasi (200 km)</li></ul>
 <h2>Nearby temples</h2><ol><li><strong>Hanumangarhi:</strong> Must visit before Ram Mandir</li><li><strong>Kanak Bhawan:</strong> Where Sita and Ram received gifts</li><li><strong>Nageshwarnath Temple:</strong> Ancient Shiva temple</li><li><strong>Sita Ki Rasoi:</strong> Mythological kitchen of Sita</li></ol>
 <h2>Visit Ayodhya with us</h2><p>Our <a href="/packages/ayodhya-one-day-tour">Ayodhya One Day Spiritual Tour</a> leaves from Varanasi by private AC car, from ₹1,800 per person.</p>` },
@@ -167,7 +185,7 @@ export const posts = [
     html: `<p>Kumbh Mela is not just a festival — it is the most massive human gathering in history, held at Prayagraj at the meeting of three sacred rivers. Millions of pilgrims believe that bathing in the Sangam during Kumbh washes away all sins and breaks the cycle of rebirth.</p>
 <h2>Shahi Snan dates (royal bathing)</h2><p>The most auspicious bathing dates, when Naga Babas (naked sadhus) lead the procession:</p><ul><li>Makar Sankranti</li><li>Mauni Amavasya</li><li>Basant Panchami</li></ul>
 <h2>The spiritual significance</h2><p>The alignment of planets during Kumbh creates a cosmic energy that amplifies the purifying power of the Sangam waters. This is why Kumbh occurs only once every 12 years at each location.</p>
-<h2>How ShivShaktiKashi helps</h2><p>We arrange:</p><ul><li>Advance accommodation booking (fills up 6 months early)</li><li>VIP access to Shahi Snan areas</li><li>Private transport on bathing days</li><li>Expert guides who navigate the crowds safely</li></ul>` },
+<h2>How ShivShaktiKashi helps</h2><p>We arrange:</p><ul><li>Advance accommodation booking (fills up 6 months early)</li><li>Private transport on bathing days</li><li>Local guides who know the area</li></ul>` },
   { slug: 'rishikesh-yoga-retreat-guide', region: 'himalaya', type: 'Experience guide', topic: 'Rishikesh', title: 'Rishikesh Yoga Retreat: A Traveler’s Guide to the Yoga Capital of the World', author: 'Team ShivShaktiKashi', date: '20 February 2026', mins: 8,
     excerpt: 'Rishikesh is where real yoga was born. This guide covers the best ashrams, yoga styles, the Ganga Aarti, and how to balance spiritual depth with modern comfort.',
     html: `<p>Rishikesh earned the title ‘Yoga Capital of the World’ for good reason. Nestled in the Himalayan foothills where the Ganga emerges from the mountains, it carries a vibrational frequency that transforms seekers.</p>

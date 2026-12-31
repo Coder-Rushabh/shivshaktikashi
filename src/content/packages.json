@@ -72,8 +72,7 @@
       "Morning boat ride on the Ganga"
     ],
     "exclusions": [],
-    "addOns": [],
-    "limitedSlots": false
+    "addOns": []
   },
   {
     "slug": "varanasi-sarnath-tour",
@@ -163,8 +162,7 @@
       "Morning boat ride on the Ganga"
     ],
     "exclusions": [],
-    "addOns": [],
-    "limitedSlots": false
+    "addOns": []
   },
   {
     "slug": "ayodhya-one-day-tour",
@@ -217,7 +215,6 @@
     ],
     "exclusions": [],
     "addOns": [],
-    "limitedSlots": false,
     "options": [
       {
         "name": "Without guide",
@@ -353,8 +350,7 @@
       "Snacks and drinking water"
     ],
     "exclusions": [],
-    "addOns": [],
-    "limitedSlots": true
+    "addOns": []
   },
   {
     "slug": "himalaya-spiritual-journey-2027",
@@ -531,7 +527,6 @@
     ],
     "exclusions": [],
     "addOns": [],
-    "limitedSlots": false,
     "featured": true,
     "headline": "Discover the sacred ashrams and temples of Kumaon",
     "stops": 12

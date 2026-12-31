@@ -1,3 +1,4 @@
+import { reference, toast, openWhatsApp } from './ui.js';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const inr = n => '₹' + n.toLocaleString('en-IN');
@@ -30,7 +31,7 @@ if (!calm) {
     now.forEach(el => { seen.unobserve(el); $$('dd', el).forEach(count); });
     play(now);
   }, { rootMargin: '0px 0px -8% 0px' });
-  $$('.head, .stats > div, .rail > *, .bento > *, .budgets > *, .how li, .invite, .cols3 > *, .split > *, .quote, .skyline, .row, .panel, .acc > *, .picks > label, footer .talk, .cols > *').forEach(el => {
+  $$('.head, .stats > div, .rail > *, .bento > *, .budgets > *, .how li, .invite, .cols3 > *, .split > *, .quote, .skyline, .row, .panel, .acc > *, .picks > label, footer .talk, .cols > *').map(el => el.matches('picture') ? el.lastElementChild : el).forEach(el => {
     if (el.parentElement.closest('.wait')) return;
     // Cards past the right edge would never be "seen" until scrolled to, so leave them be.
     const box = el.getBoundingClientRect();
@@ -116,7 +117,13 @@ if (filters) {
   filters.addEventListener('change', apply);
   filters.addEventListener('submit', e => e.preventDefault());
   // A reset would return to the state in the HTML, which is "nothing chosen".
-  filters.addEventListener('reset', () => setTimeout(apply));
+  filters.addEventListener('reset', () => {
+    const inputs = $$('input', filters), before = inputs.map(i => i.checked);
+    setTimeout(() => {
+      apply();
+      toast('Filters cleared', () => { inputs.forEach((i, n) => { i.checked = before[n]; }); apply(); });
+    });
+  });
   sort.addEventListener('change', apply);
   apply();
 }
@@ -126,7 +133,7 @@ const now = new Date();
 const today = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 $$('input[type=date]').forEach(d => { d.min = today; });
 const day = v => v && 'Start date: ' + new Date(v + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-const send = (form, lines) => { location.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.filter(Boolean).join('\n'))}`; };
+const send = (form, lines) => { openWhatsApp(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(reference([...lines, `I accept the terms, refund policy and privacy policy dated ${form.elements.agree.value}.`].filter(Boolean).join('\n')))}`); };
 
 const enquire = $('form.enquire');
 if (enquire) {
@@ -139,7 +146,7 @@ if (enquire) {
   enquire.addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(enquire), extras = f.getAll('extra');
-    send(enquire, [`Namaste! I am ${f.get('name').trim()} and I would like to know more about the ${title}.`, option() && `Option: ${option().value} (${inr(price)} per person)`, day(f.get('date')), 'Travellers: ' + f.get('people'), extras.length && 'Add-ons: ' + extras.join(', '), !+price && 'Please share the price.', f.get('note').trim() && 'Note: ' + f.get('note').trim()]);
+    send(enquire, [`Namaste! I would like to know more about the ${title}.`, option() && `Option: ${option().value} (${inr(price)} per person)`, day(f.get('date')), 'Travellers: ' + f.get('people'), extras.length && 'Add-ons: ' + extras.join(', '), !+price && 'Please share the price.', f.get('note').trim() && 'Note: ' + f.get('note').trim()]);
   });
 }
 
