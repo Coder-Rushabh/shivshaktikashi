@@ -1,0 +1,70 @@
+/* Shared by both designs: search, toast, consent line, policy pages, touch and screen-edge fixes */
+.find{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;min-width:2.75rem;justify-content:center;padding:0 .6rem;border:1px solid #d9bda9;border-radius:10px;background:none;color:inherit;font:inherit;font-size:1rem;cursor:pointer}
+@media(min-width:60.01rem){.brand .call{margin-left:auto}.brand .find{margin-left:1.25rem}.nav a{white-space:nowrap}}
+@media(min-width:60.01rem) and (max-width:68rem){.top>.wrap{gap:1.1rem}.nav{gap:1.1rem}}
+.find:hover{border-color:currentColor}
+.find .ic{width:1.15rem;height:1.15rem}
+kbd{font:.8rem/1 ui-monospace,Consolas,monospace;padding:.2rem .35rem;border:1px solid #d9bda9;border-radius:5px;color:#75616a;white-space:nowrap}
+.search-box{width:min(38rem,100% - 2rem);max-height:min(34rem,80dvh);margin:12dvh auto auto;padding:0;border:0;border-radius:18px;background:#fffaf5;color:#2b1a22;box-shadow:0 24px 70px rgb(45 8 22/.4);overflow:hidden}
+.search-box[open]{display:flex;flex-direction:column}
+.search-box::backdrop{background:rgb(45 8 22/.5)}
+.grip{display:none}
+.field{display:flex;gap:.5rem;padding:.9rem;border-bottom:1px solid #f0dccb}
+.field input{flex:1;min-width:0;min-height:2.9rem;padding:.4rem .8rem;border:1px solid #a98a76;border-radius:10px;background:#fff;color:inherit;font:inherit;font-size:1.1rem}
+.field button{min-height:2.9rem;padding:0 .8rem;border:0;background:none;color:#671231;font:inherit;cursor:pointer}
+#found{overflow-y:auto;overscroll-behavior:contain;padding:.5rem}
+#found a{display:block;padding:.6rem .8rem;border-radius:10px;color:inherit;text-decoration:none;line-height:1.35}
+#found a[aria-selected=true]{background:#ffe6cf}
+#found b{display:block;font-size:1.08rem}#found small{color:#6b5760;font-size:.95rem}
+#found.loading i{display:block;height:3.2rem;margin:.4rem .3rem;border-radius:10px;background:#f7e8db}
+.search-box p{margin:0;padding:0 1.3rem}.search-box p:not(:empty){padding-block:.6rem 1.2rem}
+.hints{display:flex;gap:1.25rem;padding:.7rem 1.1rem;border-top:1px solid #f0dccb;color:#6b5760;font-size:.92rem}.hints kbd+kbd{margin-left:.2rem}
+
+.toast{position:fixed;z-index:40;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom));display:flex;align-items:center;gap:1rem;padding:.35rem .5rem .35rem 1.2rem;border-radius:12px;background:#2d0816;color:#fff;box-shadow:0 10px 30px rgb(45 8 22/.35);white-space:nowrap;opacity:0;visibility:hidden;transform:translate(-50%,1.5rem);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .25s}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+.toast button{min-height:2.75rem;padding:0 .8rem;border:0;background:none;color:#f8c48a;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.toast :focus-visible{outline-color:#fff}
+
+form .agree{display:grid!important;grid-template-columns:auto 1fr;gap:.7rem;align-items:start;margin:1rem 0;font-size:1rem;line-height:1.4;font-weight:400;cursor:pointer}
+form .agree input{width:1.35rem;height:1.35rem;min-height:0;margin:.05rem 0 0;padding:0;accent-color:#671231}
+.agree a{text-decoration:underline;text-underline-offset:.2em}
+
+.policy{max-width:46rem;margin-inline:max(1.25rem,(100% - 76rem)/2) auto}
+.policy a{text-decoration:underline;text-underline-offset:.2em}
+.policy h2{scroll-margin-top:6rem}
+.policy table{width:100%;border-collapse:collapse;margin-block:1rem}
+.policy :is(th,td){padding:.7rem 1rem .7rem 0;border-bottom:1px solid #e6cdbb;text-align:left;vertical-align:top}
+.legal nav{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem}
+
+#total,.cost,.price,.count,.plan .cost{font-variant-numeric:tabular-nums}
+
+/* bigger touch area around small links, without moving anything */
+:is(.legal,.foot,.cols,.topline,.crumb,.head) a:not(.btn),a.crumb{position:relative}
+:is(.legal,.topline) a::before,.head a.link::before,a.crumb::before{content:"";position:absolute;inset:-.55rem -.4rem}
+
+/* stay clear of notches and the home indicator */
+body{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+.bar{padding-bottom:calc(.7rem + env(safe-area-inset-bottom))!important}
+body:not(:has(.bar)) .chat{margin-bottom:env(safe-area-inset-bottom)}
+
+/* smoother corners where the browser can draw them */
+@supports(corner-shape:squircle){
+ .scene,.band,.frame,.card,.place,.tile,.plan,.search-box,.toast,.mosaic img,.row-pics img,.columns img,.strip img,.invite,.btn,.finder{corner-shape:superellipse(1.4)}
+}
+@media(max-width:80rem){.find span,.find kbd{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}}
+@media(max-width:44rem){
+ .search-box{width:100%;max-width:none;height:85dvh;max-height:none;margin:auto 0 0;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ .grip{display:block;flex:none;height:1.6rem;touch-action:none;cursor:grab}
+ .grip::before{content:"";display:block;width:2.6rem;height:.3rem;margin:.65rem auto 0;border-radius:9px;background:#d9bda9}
+ .field{padding-top:.2rem;touch-action:none}.hints{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ /* transitions, not keyframes: opening and closing can reverse half way */
+ .search-box{opacity:0;transform:translateY(-.8rem);transition:opacity .2s,transform .35s cubic-bezier(.2,.7,.2,1),display .35s allow-discrete,overlay .35s allow-discrete}
+ .search-box[open]{opacity:1;transform:none}
+ .search-box::backdrop{opacity:0;transition:opacity .25s,display .35s allow-discrete,overlay .35s allow-discrete}.search-box[open]::backdrop{opacity:1}
+ @starting-style{.search-box[open]{opacity:0;transform:translateY(-.8rem)}.search-box[open]::backdrop{opacity:0}}
+ #found.loading i{animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.45}}
+ @media(max-width:44rem){.search-box{opacity:1;transform:translateY(100%)}@starting-style{.search-box[open]{opacity:1;transform:translateY(100%)}}}
+}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
