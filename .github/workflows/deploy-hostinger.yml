@@ -27,7 +27,8 @@ jobs:
           node-version: 22
       - run: npm run build
       - name: Add server settings
-        run: printf 'ErrorDocument 404 /404.html\nOptions -Indexes\n' > dist/.htaccess
+        run: |
+          printf 'DirectoryIndex index.html\nErrorDocument 404 /404.html\nOptions -Indexes\nRedirectMatch 404 "^/\\.ftp-deploy-sync-state\\.json$"\n' > dist/.htaccess
       - name: Upload over FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
